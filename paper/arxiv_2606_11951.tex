@@ -1,0 +1,949 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Reflected Brownian Bridge Integration by Parts and Vector Measures]{Non-Existence of Vector Measure Representations for the Reflected Brownian Bridge Integration by Parts Formula, Critical Planar Obstruction, and Singular-Drift Regularity}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 60H17, 46G10; Secondary 28B05, 31C25, 46G12, 60G15, 60H07, 60H15}
+\keywords{Reflected Brownian bridge, Bessel bridge, infinite-dimensional integration by parts formula, vector measure of bounded variation, Bartle--Dunford--Schwartz vector measure, functions of bounded variation on Gaussian path spaces, Donsker delta functional, pinned Brownian bridge, Dirichlet forms, stochastic heat equation with reflection}
+
+\begin{document}
+
+\begin{abstract}
+We resolve negatively the open problem discussed by Martin Grothaus and Nicolas Renner (arXiv:2606.11951) asking whether the distributional right-hand side
+\[
+\Lambda_h^{\mu^{|\beta|}}(F) = \int_{L^2(0, 1)} \partial_h F(z)\, d\mu^{|\beta|}(z) + \int_{L^2(0, 1)} F(z) \langle h'', z\rangle_{L^2(0, 1)}\, d\mu^{|\beta|}(z)
+\]
+of the Grothaus--Vosshall integration by parts formula with respect to the law $\mu^{|\beta|}$ of the reflected Brownian bridge $|\beta|$ on $L^2(0, 1)$ admits a representation $\Lambda_h^{\mu^{|\beta|}}(F) = \langle h, \int_{L^2(0, 1)} F\, dV\rangle_{H, H'}$ via integration against a Borel vector measure $V$ of bounded variation taking values in the continuous dual $H'$ of a Hilbert space $H$ densely embedded in $L^2(0, 1)$. For every $h \in C^2(\mathbb{R})$ with $h(0) = h(1) = 0$ and every finite subset $S \subset (0, 1)$, we construct smooth cylinder probes $\Phi_{S, \eta, \delta} \in \mathcal{F}C_b^\infty(L^2(0, 1))$ satisfying $0 \le \Phi_{S, \eta, \delta} \le 1$ and prove the exact iterated limit
+\[
+\lim_{\eta \downarrow 0} \lim_{\delta \downarrow 0} \Lambda_h^{\mu^{|\beta|}}(\Phi_{S, \eta, \delta}) = \sqrt{\frac{2}{\pi}} \sum_{a \in S} \frac{h(a)}{\sqrt{a (1 - a)}} - \frac{1}{2 \sqrt{2 \pi}} \int_0^1 h(x) \bigl(x (1 - x)\bigr)^{-3/2}\, dx.
+\]
+Whenever $h$ is not identically zero on $[0, 1]$, this forces two-sided unboundedness
+\[
+\sup_{F \in \mathcal{F}C_b^\infty,\, 0 \le F \le 1} \Lambda_h^{\mu^{|\beta|}}(F) = +\infty, \qquad \inf_{F \in \mathcal{F}C_b^\infty,\, 0 \le F \le 1} \Lambda_h^{\mu^{|\beta|}}(F) = -\infty,
+\]
+so $\Lambda_h^{\mu^{|\beta|}}$ admits a finite signed Borel measure representation if and only if $h \equiv 0$ on $[0, 1]$. Consequently, for every real inner product space $H$, every continuous linear map $j : H \to L^2(0, 1)$ whose range contains a single nonzero direction $h$ (in particular, every Hilbert space $H$ densely embedded in $L^2(0, 1)$ containing $C_c^\infty(0, 1)$), no $H'$-valued Borel vector measure of bounded variation---and not even a Bartle--Dunford--Schwartz vector measure of finite semivariation---represents $\Lambda^{\mu^{|\beta|}}$, whereas for the unreflected Brownian bridge law $\mu^\beta$ one has $\Lambda_h^{\mu^\beta}(F) = 0$ identically.
+
+We then establish the sharp structural theory surrounding this obstruction and solve both further open problems posed in Remark 5.28 of Grothaus and Renner. First, $\Lambda_h^{\mu^{|\beta|}}$ is a genuine distribution of order $1$ with exact constant $\|h''\|_{L^2}/\sqrt{6}$ on the zeroth-order term, vanishes on $C_b^1$ functionals supported away from paths approaching zero on $\mathrm{supp}(h)$, has infinite variation on every open ball $B_{L^2}(0, r)$ ($r > 0$), and remains unbounded on the unit ball of the fractional H\"older space $C_b^\alpha(L^2(0, 1))$ across $0 \le \alpha < 2/5$. Second, for the critical two-dimensional Bessel bridge law $\mu^{(2)}$, radial multipoint probes scaled at the logarithmic threshold $\eta \asymp (N \log(N + 2))^{-1/2}$ exhibit $\Omega(\sqrt{N / \log(N + 2)})$ divergence, ruling out scalar and bounded-variation vector measure representations at $d = 2$ as well. Third, for the simplified singular-drift densities $\rho^a$ ($a \in (0, 1)$) and $\rho$ of Grothaus and Renner, the unique $(H_0^1(0, 1))'$-valued bounded-variation representing vector measures $\sigma^{(a)}$ and $\nu$ satisfy $\mathrm{supp}_{L^2}(\|\sigma^{(a)}\|) = \mathrm{supp}_{L^2}(\|\nu\|) = L^2(0, 1)$, $\mathrm{supp}_{C_0}(\|\sigma^{(a)}\|) = \{f \in C_0[0, 1] : f(a) = 0\}$, and $\mathrm{supp}_{C_0}(\|\nu\|) = C_0[0, 1]$ in the uniform norm while $\|\nu\|$ concentrates on $\{z \in C_0[0, 1] : \exists a \in (0, 1),\, z(a) = 0\}$. Fourth, neither $\rho$ nor any $\rho^a$ belongs to $\mathrm{BV}(L^2(0, 1), L^2(0, 1))$, and along the Dirichlet--Sobolev scale the sharp membership threshold is $s = 1/2$: $\rho \in \mathrm{BV}(L^2(0, 1), H^{-s}(0, 1))$ for all $s > 1/2$ and, for every $a \in (0, 1)$ and $s \ge 0$, $\rho^a \in \mathrm{BV}(L^2(0, 1), H^{-s}(0, 1))$ if and only if $s > 1/2$. All definitions and theorems are formalized and mechanically verified in Lean 4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Background and the open problems of Grothaus and Renner}
+
+Integration by parts formulas on infinite-dimensional path spaces provide the infinitesimal description of stochastic partial differential equations (SPDEs) driven by space-time white noise with reflection at a hard obstacle, beginning with the Nualart--Pardoux equation \cite{NP92} and Zambotti's integration by parts formulas for the $3$-dimensional Bessel bridge \cite{Zam02}, for $\delta$-dimensional Bessel bridges with $\delta > 3$ \cite{Zam03}, and for reflecting Brownian motion \cite{Zam05}. In the subcritical-dimension regime $0 < \delta < 3$, and most prominently for the one-dimensional Bessel bridge---the reflected Brownian bridge $|\beta| = (|\beta_x|)_{x \in [0, 1]}$ on $[0, 1]$---boundary reflection ceases to be governed by a positive local-time measure and instead produces a renormalized distributional term; see Grothaus and Vosshall \cite{GV18} and Elad Altman and Zambotti \cite{EAZ20}.
+
+Specifically, let $\mu^\beta$ and $\mu^{|\beta|}$ denote the laws on $L^2(0, 1)$ of the standard Brownian bridge $\beta$ and its modulus $|\beta|$, respectively. Grothaus and Vosshall \cite{GV18} established (as recalled in Equation (1) of Martin Grothaus and Nicolas Renner \cite{GR26}) the integration by parts formula
+\[
+\mathbb{E}_{\mu^{|\beta|}}[\partial_h F] + \mathbb{E}_{\mu^{|\beta|}}\bigl[F \langle h'', \cdot\rangle_{L^2(0, 1)}\bigr] = \biggl\langle\biggl\langle F(|\beta|),\, 2 \int_0^1 h(x) \biggl({:}\Bigl(\frac{d\beta_x}{dx}\Bigr)^2{:} - 1\biggr) \delta_0(\beta_x)\, dx \biggr\rangle\biggr\rangle
+\]
+for compactly supported $h \in C^2(0, 1)$ and smooth bounded cylinder functionals $F \in \mathcal{F}C_b^\infty(L^2(0, 1))$ of the form $F(z) = g(\langle \eta_1, z\rangle_{L^2}, \dots, \langle \eta_k, z\rangle_{L^2})$ with $g \in C_b^\infty(\mathbb{R}^k)$ and $\eta_1, \dots, \eta_k \in L^2(0, 1)$ (Equation (2) of \cite{GR26}), where $\delta_0(\beta_x)$ denotes Donsker's delta at $\beta_x$, ${:}\cdot{:}$ denotes Wick renormalization, and $\langle\langle \cdot, \cdot\rangle\rangle$ denotes the Hida dual pairing.
+
+In their study of Skorokhod decompositions for reflected and singular stochastic heat equations, Martin Grothaus and Nicolas Renner \cite[Abstract and Section 1]{GR26} highlight the open problem of whether this distributional right-hand side can be represented by integration against a Borel vector measure of bounded variation: given a Hilbert space $H$ densely embedded in $L^2(0, 1)$ with continuous dual $H'$, one seeks an $H'$-valued vector measure $V$ of bounded variation on the Borel $\sigma$-algebra $\mathcal{B}(L^2(0, 1))$ such that
+\[
+\mathbb{E}_{\mu^{|\beta|}}[\partial_h F] + \mathbb{E}_{\mu^{|\beta|}}\bigl[F \langle h'', \cdot\rangle_{L^2(0, 1)}\bigr] = \biggl\langle h, \int_{L^2(0, 1)} F\, dV \biggr\rangle
+\]
+for all $h \in H$ and all $F \in \mathcal{F}C_b^1(L^2(0, 1))$. Such a representation is the key input to the Dirichlet-form theory of functions of bounded variation on Gelfand triples developed by R\"ockner, Zhu, and Zhu \cite{RZZ12} and to Fukushima--Skorokhod decompositions via Revuz correspondence.
+
+Motivated by this question, Grothaus and Renner \cite{GR26} omit the squared Wick-renormalized white-noise factor in the Grothaus--Vosshall distribution and analyze the measures $\rho^a \mu^\beta$ ($a \in (0, 1)$) and $\rho \mu^\beta$ on $L^2(0, 1)$, where for every $z \in L^2(0, 1)$ admitting a continuous representative $\bar{z} \in C_0[0, 1] = \{f \in C[0, 1] : f(0) = f(1) = 0\}$ one sets
+\[
+\rho^a(z) = \mathbf{1}_{[0, \infty)}(\bar{z}(a)), \qquad \rho(z) = \int_0^1 \mathbf{1}_{[0, \infty)}(\bar{z}(x))\, dx.
+\]
+In Theorem 4.5 and Theorem 5.20 of \cite{GR26}, they construct $(H_0^1(0, 1))'$-valued Borel vector measures $\sigma^{(a)}$ and $\nu$ of bounded variation on $L^2(0, 1)$ representing the distributional boundary terms of $\rho^a \mu^\beta$ and $\rho \mu^\beta$, deduce via Theorem 3.1(iii) of \cite{RZZ12} that $\rho^a, \rho \in \mathrm{BV}(L^2(0, 1), H_0^1(0, 1))$, derive Skorokhod decompositions (Corollary 5.22 and Remark 5.27 of \cite{GR26}), and determine the uniform-norm support $\mathrm{supp}_{C_0}(\|\sigma^{(a)}\|) = \{f \in C_0[0, 1] : f(a) = 0\}$ (Lemma 5.23 of \cite{GR26}). In Remark 5.28 of \cite{GR26} (\emph{Generalizations, Discussion, Open Problems}), they pose two further open problems:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+\item Determine the topological support of the total-variation measure $\|\nu\|$.
+\item Determine whether $\rho \in \mathrm{BV}(L^2(0, 1), L^2(0, 1))$ holds.
+\end{enumerate}
+
+In this paper we give complete solutions to the main vector-measure representation problem for $\mu^{|\beta|}$ and to both open problems in Remark 5.28 of \cite{GR26}, and we extend the analysis to the local and H\"older singularity structure of $\Lambda_h^{\mu^{|\beta|}}$, to the critical planar dimension $d = 2$ Bessel bridge $\mu^{(2)}$, and to the sharp fractional Dirichlet--Sobolev $\mathrm{BV}$ regularity threshold $s = 1/2$ for $\rho$ and $\rho^a$. Every argument is carried out directly at the level of the left-hand side of the integration by parts formula on $L^2(0, 1)$, without relying on unformalized white-noise distributions.
+
+\subsection{Functional-analytic and Gaussian bridge setting}
+
+Let $\lambda_{(0, 1)}$ be Lebesgue measure restricted to $(0, 1)$, and let $\mathcal{X} = L^2((0, 1), \lambda_{(0, 1)})$ denote the real Hilbert space with inner product $\langle u, v\rangle = \int_0^1 u(x) v(x)\, dx$, norm $\|u\| = \langle u, u\rangle^{1/2}$, and Borel $\sigma$-algebra $\mathcal{B}(\mathcal{X})$. For a measurable square-integrable function $f : \mathbb{R} \to \mathbb{R}$ on $(0, 1)$, write $[f] \in \mathcal{X}$ for its equivalence class (extended by $0$ outside $L^2(0, 1)$). Define the Brownian bridge covariance kernel
+\[
+K(s, t) = \min(s, t) - s t \qquad (s, t \in \mathbb{R}).
+\]
+A \emph{standard Brownian bridge process} on a probability space $(\Omega, \mathcal{F}, P)$ is a map $B : \Omega \times \mathbb{R} \to \mathbb{R}$ such that every sample path $x \mapsto B(\omega, x)$ is continuous on $[0, 1]$ with $B(\omega, 0) = B(\omega, 1) = 0$, every evaluation $\omega \mapsto B(\omega, t)$ ($t \in [0, 1]$) is measurable, and for all $m \in \mathbb{N}$, $t_1, \dots, t_m \in [0, 1]$, and $c_1, \dots, c_m \in \mathbb{R}$, the linear combination $\sum_{i=1}^m c_i B(\cdot, t_i)$ has centered Gaussian law $\mathcal{N}(0, \sum_{i, j=1}^m c_i c_j K(t_i, t_j))$. Similarly, for $d \in \mathbb{N}$, an \emph{independent $d$-tuple of Brownian bridges} $(B^{(1)}, \dots, B^{(d)})$ satisfies the same path continuity and measurability conditions in each coordinate together with joint Gaussianity $\sum_{r=1}^d \sum_{i=1}^m c_{r, i} B^{(r)}(\cdot, t_{r, i}) \sim \mathcal{N}(0, \sum_{r=1}^d \sum_{i, j=1}^m c_{r, i} c_{r, j} K(t_{r, i}, t_{r, j}))$.
+
+A Borel probability measure $\mu$ on $\mathcal{X}$ is:
+\begin{itemize}[leftmargin=2em]
+\item the \emph{Brownian bridge law} $\mu^\beta$ if $\mu = P \circ ([B])^{-1}$ for some standard Brownian bridge process $B$;
+\item the \emph{reflected Brownian bridge law} $\mu^{|\beta|}$ if $\mu = P \circ ([|B|])^{-1}$ for some standard Brownian bridge process $B$;
+\item the \emph{$d$-dimensional Bessel bridge law} $\mu^{(d)}$ if $\mu = P \circ ([R])^{-1}$ with radial process $R(\omega, x) = (\sum_{r=1}^d B^{(r)}(\omega, x)^2)^{1/2}$ for some independent $d$-tuple of Brownian bridges.
+\end{itemize}
+
+\begin{proposition}[{Existence and uniqueness of bridge laws}]
+There exist unique Borel probability measures $\mu^\beta$, $\mu^{|\beta|}$, and $\mu^{(d)}$ ($d \in \mathbb{N}$) on $\mathcal{X}$ satisfying the defining properties of the Brownian bridge law, the reflected Brownian bridge law, and the $d$-dimensional Bessel bridge law, respectively. Moreover, a Borel measure on $\mathcal{X}$ is a $1$-dimensional Bessel bridge law if and only if it is a reflected Brownian bridge law, so $\mu^{(1)} = \mu^{|\beta|}$.
+\end{proposition}
+
+For test functions and test directions, let:
+\begin{itemize}[leftmargin=2em]
+\item $\mathcal{F}C_b^1(\mathcal{X})$ (respectively $\mathcal{F}C_b^\infty(\mathcal{X})$) be the class of cylinder functionals $F(z) = g(\langle \ell_1, z\rangle, \dots, \langle \ell_k, z\rangle)$ where $k \in \mathbb{N}$, $\ell_1, \dots, \ell_k \in \mathcal{X}$, and $g \in C^1(\mathbb{R}^k)$ satisfies $\sup_y |g(y)| < \infty$ and $\sup_y \|Dg(y)\| < \infty$ (respectively $g \in C^\infty(\mathbb{R}^k)$ with bounded derivatives of every order $n \in \mathbb{N}$);
+\item $C_b^1(\mathcal{X})$ be the class of Fr\'echet $C^1$ maps $F : \mathcal{X} \to \mathbb{R}$ satisfying $\sup_{z \in \mathcal{X}} |F(z)| < \infty$ and $\sup_{z \in \mathcal{X}} \|DF(z)\|_{\mathcal{X}'} < \infty$, so that $\mathcal{F}C_b^\infty(\mathcal{X}) \subset \mathcal{F}C_b^1(\mathcal{X}) \subset C_b^1(\mathcal{X})$;
+\item $D_0^2[0, 1] = \{h \in C^2(\mathbb{R}) : h(0) = h(1) = 0\}$, and $C_c^2(0, 1)$ (respectively $C_c^\infty(0, 1)$) the subclass of $C^2$ (respectively $C^\infty$) compactly supported functions with topological support $\mathrm{supp}(h) \subset (0, 1)$, so $C_c^\infty(0, 1) \subset C_c^2(0, 1) \subset D_0^2[0, 1]$.
+\end{itemize}
+
+For any Borel measure $\mu$ on $\mathcal{X}$, $h : \mathbb{R} \to \mathbb{R}$, and $F : \mathcal{X} \to \mathbb{R}$, define the Grothaus--Vosshall boundary functional
+\[
+\Lambda_h^\mu(F) = \int_{\mathcal{X}} DF(z)([h])\, d\mu(z) + \int_{\mathcal{X}} F(z) \langle [h''], z\rangle\, d\mu(z).
+\]
+Let $E$ be a real Banach space and $V : \mathcal{B}(\mathcal{X}) \to E$ a countably additive vector measure (in the norm topology of $E$; see Diestel and Uhl \cite[Chapter I]{DU77}). Its total variation measure is $\|V\|(A) = \sup \sum_{i} \|V(A_i)\|_E \in [0, \infty]$ over countable measurable partitions of $A$, and $V$ has \emph{bounded variation} if $\|V\|(\mathcal{X}) < \infty$. For bounded Borel $F : \mathcal{X} \to \mathbb{R}$, the vector integral $\int_{\mathcal{X}} F\, dV \in E$ satisfies $\|\int_{\mathcal{X}} F\, dV\|_E \le \int_{\mathcal{X}} |F|\, d\|V\|$. When $E = H'$ is the continuous dual of a real Hilbert space $H$, we say that $\mu$ \emph{admits a bounded-variation vector measure representation} if there exist a real Hilbert space $H$, a continuous injective linear map $j : H \to \mathcal{X}$ with dense range containing $\{[h] : h \in C_c^\infty(0, 1)\}$, and an $H'$-valued Borel vector measure $V$ of bounded variation on $\mathcal{X}$ such that
+\[
+\Lambda_h^\mu(F) = \biggl(\int_{\mathcal{X}} F\, dV\biggr)(u) \qquad \text{whenever } h \in C_c^\infty(0, 1),\, j(u) = [h],\, F \in \mathcal{F}C_b^1(\mathcal{X}).
+\]
+For a fixed direction $h$, we say that $\Lambda_h^\mu$ \emph{admits a signed measure representation} if there exists a countably additive finite signed Borel measure $\nu = \nu_+ - \nu_-$ on $\mathcal{X}$ such that $\Lambda_h^\mu(F) = \int_{\mathcal{X}} F\, d\nu$ for all $F \in \mathcal{F}C_b^\infty(\mathcal{X})$.
+
+\subsection{Main results}
+
+To probe the boundary of the nonnegative cone in $\mathcal{X}$ simultaneously at any finite set of interior coordinates $S \subset (0, 1)$, fix the standard $C^\infty$ transition function
+\[
+\tau(t) = \begin{cases} 0, & t \le 0, \\ \dfrac{e^{-1/t}}{e^{-1/t} + e^{-1/(1 - t)}}, & 0 < t < 1, \\ 1, & t \ge 1, \end{cases}
+\]
+which satisfies $0 \le \tau \le 1$, $\tau' \ge 0$ everywhere, $\mathrm{supp}(\tau') \subseteq [0, 1]$, and $\int_0^1 \tau'(u)\, du = \tau(1) - \tau(0) = 1$. Let $\kappa(u) = \tau(1 + u) \tau(1 - u)$ be the symmetric $C^\infty$ bump (satisfying $0 \le \kappa \le 1$, $\kappa(0) = 1$, and $\kappa(u) = 0$ for $|u| \ge 1$) with mass $Z_\kappa = \int_{\mathbb{R}} \kappa(u)\, du > 0$, set $m_{a, \delta}(x) = (Z_\kappa \delta)^{-1} \kappa((x - a)/\delta)$ for $\delta > 0$ (and $m_{a, \delta} \equiv 0$ for $\delta \le 0$), and define the multipoint smooth cylinder probe
+\[
+\Phi_{S, \eta, \delta}(z) = \prod_{a \in S} \tau\Bigl(\frac{\langle [m_{a, \delta}], z\rangle}{\eta}\Bigr) \qquad (z \in \mathcal{X},\, \eta, \delta \in \mathbb{R}).
+\]
+For small $\delta > 0$ and $\eta > 0$, $\Phi_{S, \eta, \delta}(z)$ smoothly excises the boundary layer where $z$ drops below scale $\eta$ near any site $a \in S$ while remaining equal to $1$ on paths staying above $\eta$ at all sites of $S$, so its directional derivative along $[h]$ concentrates cleanly on the layers $\{0 < z_a < \eta\}$ ($a \in S$) with asymptotically negligible multi-site overlap.
+
+\begin{theorem}[{Exact multipoint boundary limit}]
+For every $h \in D_0^2[0, 1]$ and every finite set $S \subset (0, 1)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item For all $\eta, \delta \in \mathbb{R}$, $\Phi_{S, \eta, \delta} \in \mathcal{F}C_b^\infty(\mathcal{X})$ and $0 \le \Phi_{S, \eta, \delta}(z) \le 1$ for all $z \in \mathcal{X}$.
+\item For every $\eta > 0$, the limit $L_{S, h}(\eta) = \lim_{\delta \downarrow 0} \Lambda_h^{\mu^{|\beta|}}(\Phi_{S, \eta, \delta})$ exists in $\mathbb{R}$, and
+\[
+\lim_{\eta \downarrow 0} L_{S, h}(\eta) = \sqrt{\frac{2}{\pi}} \sum_{a \in S} \frac{h(a)}{\sqrt{a (1 - a)}} + \int_0^1 h''(x) \sqrt{\frac{2 x (1 - x)}{\pi}}\, dx.
+\]
+\item The function $x \mapsto h(x) (x (1 - x))^{-3/2}$ belongs to $L^1(0, 1)$, and the constant-functional term satisfies the exact identity
+\[
+\Lambda_h^{\mu^{|\beta|}}(1) = \int_0^1 h''(x) \sqrt{\frac{2 x (1 - x)}{\pi}}\, dx = -\frac{1}{2 \sqrt{2 \pi}} \int_0^1 h(x) \bigl(x (1 - x)\bigr)^{-3/2}\, dx.
+\]
+\end{enumerate}
+\end{theorem}
+
+Heuristically, the two terms in Theorem 1.2 display the two competing pieces of the Grothaus--Vosshall Wick distribution $2 h(x) ({:}(d\beta_x/dx)^2{:} - 1) \delta_0(\beta_x)$: the constant background contributes the finite negative-weight integral $-(2\sqrt{2\pi})^{-1} \int_0^1 h(x) (x(1 - x))^{-3/2}\, dx$, whereas pinching $|\beta_a| \lesssim \eta$ at each $a \in S$ extracts an uncompensated positive point contribution $+\sqrt{2/\pi}\, h(a)/\sqrt{a(1 - a)}$ whose sum over $N = |S|$ points in an interval $\{h \ge \delta_0\}$ grows linearly in $N$ without increasing $\|F\|_\infty \le 1$.
+
+\begin{theorem}[{Non-existence of BV and Bartle--Dunford--Schwartz vector measure representations}]
+Let $\mu^{|\beta|}$ be the reflected Brownian bridge law on $\mathcal{X}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Two-sided unboundedness.) For every $h \in D_0^2[0, 1]$ not identically zero on $[0, 1]$ and every $M \in \mathbb{R}$, there exist $F_+, F_- \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F_+ \le 1$ and $0 \le F_- \le 1$ on $\mathcal{X}$ such that $\Lambda_h^{\mu^{|\beta|}}(F_+) > M$ and $\Lambda_h^{\mu^{|\beta|}}(F_-) < -M$.
+\item (Scalar signed-measure dichotomy.) For every $h \in D_0^2[0, 1]$, $\Lambda_h^{\mu^{|\beta|}}$ admits a finite signed Borel measure representation on $\mathcal{F}C_b^\infty(\mathcal{X})$ if and only if $h(x) = 0$ for all $x \in [0, 1]$.
+\item (Exclusion of BV and finite-semivariation vector measures.) Let $H$ be any real inner product space, $j : H \to \mathcal{X}$ any continuous linear operator, and $h \in D_0^2[0, 1]$ not identically zero on $[0, 1]$ with $[h] = j(u)$ for some $u \in H$. Then there exists no $H'$-valued Borel vector measure $V$ of bounded variation with $\Lambda_h^{\mu^{|\beta|}}(F) = (\int_{\mathcal{X}} F\, dV)(u)$ for all $F \in \mathcal{F}C_b^\infty(\mathcal{X})$, and there exists no $H'$-valued Borel vector measure $V$ of finite semivariation (meaning $\sup_{\|w\|_H \le 1} (|\langle V, w\rangle|)(\mathcal{X}) < \infty$) representing $\Lambda_h^{\mu^{|\beta|}}$ along $u$ via its Bartle--Dunford--Schwartz scalar integral $\Lambda_h^{\mu^{|\beta|}}(F) = \int_{\mathcal{X}} F\, d\langle V, u\rangle$ for all $F \in \mathcal{F}C_b^\infty(\mathcal{X})$.
+\item (Refutation of the open problem in \cite{GR26} and unreflected contrast.) The unique reflected Brownian bridge law $\mu^{|\beta|}$ does not admit a bounded-variation vector measure representation for any Hilbert space $H$ densely embedded in $\mathcal{X}$ with $\{[h] : h \in C_c^\infty(0, 1)\} \subseteq j(H)$. By contrast, for the unreflected Brownian bridge law $\mu^\beta$, one has $\Lambda_h^{\mu^\beta}(F) = 0$ for all $h \in D_0^2[0, 1]$ and all $F \in \mathcal{F}C_b^1(\mathcal{X})$, so $\mu^\beta$ admits a bounded-variation vector measure representation with $H = \mathcal{X}$, $j = \mathrm{id}_{\mathcal{X}}$, and $V = 0$.
+\end{enumerate}
+\end{theorem}
+
+Remark in passing that part (3) eliminates every choice of ambient Hilbert or rigged space simultaneously: shrinking $H$ (for example to $H_0^m(0, 1)$ for arbitrarily large $m$, or to any analytic or Gevrey Hilbert space containing a single nonzero $h \in D_0^2[0, 1]$) cannot cure the obstruction, because divergence already occurs in the $F$-variable along a single fixed nonzero direction $h$ over $\{F \in \mathcal{F}C_b^\infty(\mathcal{X}) : 0 \le F \le 1\}$, and by the Orlicz--Pettis / Bartle--Dunford--Schwartz characterization \cite[Chapter I]{DU77} every countably additive $H'$-valued vector measure has finite scalar variation along each fixed $u \in H$.
+
+Our next theorem determines the exact distributional order, boundary support, local variation, and fractional H\"older blow-up of $\Lambda_h^{\mu^{|\beta|}}$. For $\alpha, C \in \mathbb{R}$, say that $F : \mathcal{X} \to \mathbb{R}$ satisfies the \emph{$C_b^\alpha(\mathcal{X})$ bound with constant $C$} if $|F(z)| \le C$ for all $z \in \mathcal{X}$ and $|F(z_1) - F(z_2)| \le C \|z_1 - z_2\|^\alpha$ for all $z_1, z_2 \in \mathcal{X}$.
+
+\begin{theorem}[{Order-one structure, zero-hit localization, local ball divergence, and H\"older blow-up}]
+The reflected Brownian bridge law $\mu^{|\beta|}$ on $\mathcal{X}$ satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Exact second moment and order-one bound.) One has $\int_{\mathcal{X}} \|z\|^2\, d\mu^{|\beta|}(z) = 1/6$, and for every measurable $h : \mathbb{R} \to \mathbb{R}$, every $F \in C_b^1(\mathcal{X})$, and all $M_0, M_1 \ge 0$ with $\sup_z |F(z)| \le M_0$ and $\sup_z \|DF(z)\|_{\mathcal{X}'} \le M_1$,
+\[
+\bigl|\Lambda_h^{\mu^{|\beta|}}(F)\bigr| \le \|[h]\| M_1 + \frac{\|[h'']\|}{\sqrt{6}} M_0.
+\]
+\item (Zero-hit boundary localization.) For every $h \in C_c^2(0, 1)$ with $\mathrm{supp}(h) \subseteq [c, d] \subset (0, 1)$, every $\varepsilon > 0$, and every $F \in C_b^1(\mathcal{X})$ satisfying $F([f]) = 0$ whenever $f \in C_0[0, 1]$ attains $\min_{x \in [c, d]} |f(x)| \le \varepsilon$, one has $\Lambda_h^{\mu^{|\beta|}}(F) = 0$.
+\item (Local $L^2$-ball infinite variation.) For every nonzero $h \in D_0^2[0, 1]$, every radius $r > 0$, and every $M \in \mathbb{R}$, there exists $F \in C_b^1(\mathcal{X})$ with $0 \le F \le 1$ and $F(z) = 0$ for all $z \notin B_{\mathcal{X}}(0, r)$ such that $|\Lambda_h^{\mu^{|\beta|}}(F)| > M$. In particular, no Radon or locally finite signed measure on $B_{\mathcal{X}}(0, r)$ can represent $\Lambda_h^{\mu^{|\beta|}}$.
+\item (Fractional H\"older blow-up.) For every nonzero $h \in D_0^2[0, 1]$, every exponent $\alpha \in [0, 2/5)$, and every $M \in \mathbb{R}$, there exists $F \in \mathcal{F}C_b^\infty(\mathcal{X})$ obeying the $C_b^\alpha(\mathcal{X})$ bound with constant $1$ such that $|\Lambda_h^{\mu^{|\beta|}}(F)| > M$.
+\end{enumerate}
+\end{theorem}
+
+We next move up to the critical planar dimension $d = 2$, where the Bessel bridge $R_x = ((\beta_x^{(1)})^2 + (\beta_x^{(2)})^2)^{1/2}$ almost surely avoids the origin at every fixed $x \in (0, 1)$ (in fact, uniformly on compact subsets of $(0, 1)$), so that naive single-point probing vanishes: at fixed $S$ and $\eta \downarrow 0$, each site contributes $O(\eta)$ rather than $\Theta(1)$. Nevertheless, balancing the number of sites $N \to \infty$ against a simultaneous shrinking radius $\eta \asymp (N \log(N + 2))^{-1/2}$ uncovers a sharp logarithmic-factor divergence.
+
+\begin{theorem}[{Critical planar dimension $d = 2$ Bessel bridge}]
+Let $\mu^{(2)}$ be the $2$-dimensional Bessel bridge law on $\mathcal{X}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item For every nonzero $h \in D_0^2[0, 1]$ and every $M \in \mathbb{R}$, there exist $F_+, F_- \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F_+ \le 1$ and $0 \le F_- \le 1$ such that $\Lambda_h^{\mu^{(2)}}(F_+) > M$ and $\Lambda_h^{\mu^{(2)}}(F_-) < -M$.
+\item For every $h \in D_0^2[0, 1]$, $\Lambda_h^{\mu^{(2)}}$ admits a finite signed Borel measure representation on $\mathcal{F}C_b^\infty(\mathcal{X})$ if and only if $h \equiv 0$ on $[0, 1]$.
+\item The measure $\mu^{(2)}$ does not admit a bounded-variation vector measure representation for any Hilbert space $H$ densely embedded in $\mathcal{X}$ with $\{[h] : h \in C_c^\infty(0, 1)\} \subseteq j(H)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[{Dimensional transition across $d \ge 1$}]
+Theorems 1.3 and 1.5 establish non-existence of bounded-variation vector measure representations for both integer dimensions $d = 1$ (with $N$-point blow-up rate $\Theta(N)$ at $\eta \downarrow 0$) and $d = 2$ (with $N$-point blow-up rate $\Omega(\sqrt{N / \log(N + 2)})$ at $\eta \asymp (N \log(N + 2))^{-1/2}$). This completes the negative side of the integer-dimension dichotomy for Bessel bridges: for $d = 3$, Zambotti \cite{Zam02} proved that the boundary term of $\mu^{(3)}$ is represented by an explicit signed mixture of pinned $3$-dimensional excursions weighted by $-(2\pi (x(1 - x))^3)^{-1/2}\, dx$ (yielding an $(H_0^2(0, 1))'$-valued vector measure of finite total variation, since $|h(x)| \le C \|h\|_{H_0^2} \min(x, 1 - x)$ renders $|h(x)|(x(1 - x))^{-3/2} \in L^1(0, 1)$), and for $d \ge 4$, Zambotti \cite{Zam03} proved that the boundary reflection vanishes altogether and only the singular Bessel drift $-\frac{1}{4}(d - 1)(d - 3) \int_0^1 h(x) R_x^{-3}\, dx$ enters (cf.\ also Elad Altman and Zambotti \cite{EAZ20} for non-integer $0 < \delta < 3$). We cite the $d \ge 3$ results solely as classical context; our proofs and formalization cover $\mu^\beta$, $\mu^{|\beta|} = \mu^{(1)}$, and the critical case $\mu^{(2)}$ from first principles.
+\end{remark}
+
+Our final two main theorems resolve both open problems posed in Remark 5.28 of Grothaus and Renner \cite{GR26}. Let $H_0^1(0, 1)$ denote the Dirichlet Sobolev Hilbert space equipped with inner product $\langle u, v\rangle_{H_0^1} = \int_0^1 u'(x) v'(x)\, dx$ and canonical continuous injection $j_1 : H_0^1(0, 1) \to \mathcal{X}$. For $f \in C_0[0, 1]$ and $r > 0$, define the uniform-norm ball embedded in $\mathcal{X}$,
+\[
+U_\infty(f, r) = \Bigl\{z \in \mathcal{X} : \exists g \in C_0[0, 1],\, [g] = z \text{ and } \sup_{x \in [0, 1]} |g(x) - f(x)| < r\Bigr\},
+\]
+and the interior-zero set
+\[
+\mathcal{Z}_0 = \bigl\{z \in \mathcal{X} : \exists g \in C_0[0, 1],\, [g] = z \text{ and } \exists a \in (0, 1),\, g(a) = 0\bigr\}.
+\]
+
+\begin{theorem}[{Uniqueness, exact $L^2$ and $C_0$ supports, and interior-zero concentration of $\|\sigma^{(a)}\|$ and $\|\nu\|$}]
+Let $\mu^\beta$ be the Brownian bridge law on $\mathcal{X}$. The canonical embedding $j_1 : H_0^1(0, 1) \to \mathcal{X}$ is continuous, linear, injective, and has dense range containing $\{[h] : h \in D_0^2[0, 1]\}$, and:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Single-site measures $\sigma^{(a)}$.) For every $a \in (0, 1)$, there exists a unique $(H_0^1(0, 1))'$-valued Borel vector measure $\sigma^{(a)}$ on $\mathcal{X}$ of bounded variation such that
+\[
+\int_{\mathcal{X}} \bigl(DF(z)([h]) + F(z) \langle [h''], z\rangle\bigr) \rho^a(z)\, d\mu^\beta(z) = \biggl(\int_{\mathcal{X}} F\, d\sigma^{(a)}\biggr)(u)
+\]
+\end{enumerate}
+for all $h \in D_0^2[0, 1]$ with $j_1(u) = [h]$ and all $F \in \mathcal{F}C_b^1(\mathcal{X})$. It satisfies:
+\begin{itemize}[leftmargin=1.6em]
+\item $\|\sigma^{(a)}\|(\mathcal{X}) = (2\pi)^{-1/2}$;
+\item $\|\sigma^{(a)}\|(B_{\mathcal{X}}(z_0, r)) > 0$ for all $z_0 \in \mathcal{X}$ and $r > 0$, so $\mathrm{supp}_{L^2}(\|\sigma^{(a)}\|) = L^2(0, 1)$;
+\item for every $f \in C_0[0, 1]$, one has $\bigl(\forall r > 0,\, \|\sigma^{(a)}\|(U_\infty(f, r)) > 0\bigr)$ if and only if $f(a) = 0$, so $\mathrm{supp}_{C_0}(\|\sigma^{(a)}\|) = \{f \in C_0[0, 1] : f(a) = 0\}$ (recovering Lemma 5.23 of \cite{GR26}).
+\end{itemize}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Occupation-density measure $\nu$, resolving Open Problem 1 of Remark 5.28 in \cite{GR26}.) There exists a unique $(H_0^1(0, 1))'$-valued Borel vector measure $\nu$ on $\mathcal{X}$ of bounded variation such that
+\[
+\int_{\mathcal{X}} \bigl(DF(z)([h]) + F(z) \langle [h''], z\rangle\bigr) \rho(z)\, d\mu^\beta(z) = \biggl(\int_{\mathcal{X}} F\, d\nu\biggr)(u)
+\]
+\end{enumerate}
+for all $h \in D_0^2[0, 1]$ with $j_1(u) = [h]$ and all $F \in \mathcal{F}C_b^1(\mathcal{X})$. It satisfies:
+\begin{itemize}[leftmargin=1.6em]
+\item $\|\nu\|(\mathcal{X}) \le (2\pi)^{-1/2}$;
+\item $\|\nu\|(B_{\mathcal{X}}(z_0, r)) > 0$ for all $z_0 \in \mathcal{X}$ and $r > 0$, so $\mathrm{supp}_{L^2}(\|\nu\|) = L^2(0, 1)$;
+\item $\|\nu\|(U_\infty(f, r)) > 0$ for all $f \in C_0[0, 1]$ and all $r > 0$, so $\mathrm{supp}_{C_0}(\|\nu\|) = C_0[0, 1]$ in the uniform topology;
+\item $\|\nu\|(\mathcal{X} \setminus \mathcal{Z}_0) = 0$, that is, $\|\nu\|$-almost every $z \in \mathcal{X}$ lies in $\mathcal{Z}_0$ (which is dense in $(C_0[0, 1], \|\cdot\|_\infty)$ because every $f \in C_0[0, 1]$ vanishes at $0$ and $1$, while strictly excluding all paths without an interior zero).
+\end{itemize}
+\end{theorem}
+
+To formulate the $\mathrm{BV}$ regularity theorem in the sense of R\"ockner, Zhu, and Zhu \cite{RZZ12} and Grothaus and Renner \cite[Theorem 5.20 and Remark 5.28]{GR26}, let $\mathcal{V}$ be the class of test vector fields $G(z) = \sum_{i=1}^m F_i(z) [l_i]$ with $m \in \mathbb{N}$, $F_i \in \mathcal{F}C_b^1(\mathcal{X})$, and $l_i \in D_0^2[0, 1]$, with pointwise value $G_x(z) = \sum_{i=1}^m F_i(z) l_i(x)$ and Gaussian-bridge divergence adjoint
+\[
+(D^* G)(z) = \sum_{i=1}^m \bigl(-DF_i(z)([l_i]) - F_i(z) \langle [l_i''], z\rangle\bigr).
+\]
+By the Cameron--Martin formula for $\mu^\beta$, $D^*$ is the exact $L^2(\mu^\beta)$-adjoint of the Malliavin gradient $D$ ($\int_{\mathcal{X}} (D^* G) f\, d\mu^\beta = \int_{\mathcal{X}} \langle Df, G\rangle\, d\mu^\beta$ for $f \in \mathcal{F}C_b^1(\mathcal{X})$), matching \cite{RZZ12} and Theorem 5.20 of \cite{GR26}. Let $e_k(x) = \sqrt{2} \sin((k + 1)\pi x)$ ($k \in \mathbb{N}$) be the orthonormal Dirichlet Laplacian eigenbasis of $\mathcal{X}$ with eigenvalues $\lambda_k^2 = ((k + 1)\pi)^2$, and for $s \in \mathbb{R}$ define the spectral Dirichlet--Sobolev squared norm
+\[
+\|u\|_{H_0^s}^2 = \sum_{k=0}^\infty \bigl((k + 1)\pi\bigr)^{2 s} \langle [e_k], u\rangle^2.
+\]
+Following \cite[Section 3]{RZZ12} and \cite[Theorem 5.20]{GR26}, a bounded measurable function $f : \mathcal{X} \to \mathbb{R}$ belongs to $\mathrm{BV}(\mathcal{X}, \mathcal{X}) = \mathrm{BV}(L^2(0, 1), L^2(0, 1))$ if there exists $M \in \mathbb{R}$ such that
+\[
+\int_{\mathcal{X}} (D^* G)(z) f(z)\, d\mu^\beta(z) \le M \qquad \text{for all } G \in \mathcal{V} \text{ with } \sup_{z \in \mathcal{X}} \|G(z)\| \le 1,
+\]
+and belongs to $\mathrm{BV}(\mathcal{X}, H_0^s(0, 1))$ (corresponding to an $(H_0^s(0, 1))' = H^{-s}(0, 1)$-valued variation bound) if there exists $M \in \mathbb{R}$ such that
+\[
+\int_{\mathcal{X}} (D^* G)(z) f(z)\, d\mu^\beta(z) \le M
+\]
+for all $G \in \mathcal{V}$ whose spectral series converges and satisfies $\|G(z)\|_{H_0^s}^2 \le 1$ for all $z \in \mathcal{X}$. (At $s = 1$, $\|u\|_{H_0^1}^2 = \|u'\|^2$ recovers $\mathrm{BV}(L^2(0, 1), H_0^1(0, 1))$, and at $s = 0$, Parseval's identity identifies $\mathrm{BV}(\mathcal{X}, H_0^0(0, 1))$ with $\mathrm{BV}(L^2(0, 1), L^2(0, 1))$.)
+
+\begin{theorem}[{Refutation of $\rho \in \mathrm{BV}(L^2(0, 1), L^2(0, 1))$ and sharp Sobolev threshold $s = 1/2$, resolving Open Problem 2 of Remark 5.28 in \cite{GR26}}]
+With respect to the Brownian bridge law $\mu^\beta$ on $\mathcal{X}$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item $\rho \notin \mathrm{BV}(L^2(0, 1), L^2(0, 1))$.
+\item For every $s > 1/2$, $\rho \in \mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$.
+\item For every $a \in (0, 1)$, $\rho^a \notin \mathrm{BV}(L^2(0, 1), L^2(0, 1))$.
+\item For every $a \in (0, 1)$ and every $s \ge 0$, one has $\rho^a \in \mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$ if and only if $s > 1/2$.
+\end{enumerate}
+\end{theorem}
+
+Thus the answer to the second open problem in Remark 5.28 of \cite{GR26} is negative: although integrating $\mathbf{1}_{[0, \infty)}(\bar{z}(x))$ over $x \in (0, 1)$ regularizes point evaluation $\delta_x$ on every compact subinterval of $(0, 1)$ (where constant-coefficient test fields with $\|l\|_{L^2} \le 1$ yield bounded integrals $\int_\varepsilon^{1-\varepsilon} (2\pi x(1 - x))^{-1/2} |l(x)|\, dx \le C_\varepsilon$), the endpoint singularity $(2\pi x(1 - x))^{-1/2}$ of the bridge local-time density interacts critically with $L^2(0, 1)$ test fields $l(x) \approx T^{-1/2} x^{-1/2} \mathbf{1}_{(e^{-T}, 1/2)}(x)$ to produce an inescapable $\Theta(\sqrt{T})$ logarithmic divergence as $x \downarrow 0$. Conversely, any Sobolev exponent $s > 1/2$ strictly improves over Grothaus and Renner's $s = 1$ theorem (via the Sobolev embedding $H_0^s(0, 1) \hookrightarrow C_0[0, 1]$ and uniform endpoint decay $|l(x)| \le C_s \|l\|_{H_0^s}$), whereas at the critical exponent $s = 1/2$ (and for all $0 \le s < 1/2$) every single-site density $\rho^a$ fails to be $\mathrm{BV}$.
+
+The remainder of the paper is organized as follows. Section 2 constructs the Gaussian bridge laws and proves Proposition 1.1, Theorem 1.2, and Theorem 1.3. Section 3 proves Theorem 1.4. Section 4 proves Theorem 1.5 for the critical $d = 2$ Bessel bridge. Section 5 constructs $\sigma^{(a)}$ and $\nu$, establishes their uniqueness, and proves Theorem 1.7. Section 6 establishes the spectral divergence and convergence estimates proving Theorem 1.8. Section 7 summarizes the Lean 4 formalization.
+
+\section{Exact Multipoint Limit and Non-Existence of Vector Measure Representations}
+
+\subsection{\texorpdfstring{L\'evy--Ciesielski--Schauder bridge realization and uniqueness of laws}{Levy-Ciesielski-Schauder bridge realization and uniqueness of laws}}
+
+Let $\Omega_0 = \mathbb{R}^{\mathbb{N}}$ equipped with the countable product $\mathbb{P}_0 = \bigotimes_{i=0}^\infty \mathcal{N}(0, 1)$ of standard normal distributions and independent coordinate projections $\xi_i(\omega) = \omega_i$. For each dyadic level $n \in \mathbb{N}$ and index $0 \le k < 2^n$, let $\Delta_{n, k} : \mathbb{R} \to \mathbb{R}$ denote the normalized Schauder tent function supported on $[k 2^{-n}, (k + 1) 2^{-n}]$, vanishing outside that interval, peaking at height $2^{-(n + 1)/2}$ at the midpoint $(k + 1/2) 2^{-n}$, and affine on each half-interval, so that its derivative $\Delta_{n, k}' = 2^{-1} h_{n, k}$ equals $2^{n/2}$ on $(k 2^{-n}, (k + 1/2) 2^{-n})$ and $-2^{n/2}$ on $((k + 1/2) 2^{-n}, (k + 1) 2^{-n})$. Note that for fixed $n$, the interiors of the supports of $\Delta_{n, k}$ ($0 \le k < 2^n$) are pairwise disjoint, so $\sum_{k=0}^{2^n - 1} \Delta_{n, k}(x) \le 2^{-(n + 1)/2}$ for all $x \in \mathbb{R}$ and the $L^2(0, 1)$-orthonormal Haar functions $h_{n, k} = 2 \Delta_{n, k}'$ satisfy Parseval's identity
+\[
+\sum_{n=0}^\infty \sum_{k=0}^{2^n - 1} \Delta_{n, k}(s) \Delta_{n, k}(t) = \min(s, t) - s t = K(s, t) \qquad (s, t \in [0, 1]).
+\]
+Indeed, for each $N \ge 1$, adding the constant function $1$ to $\{h_{n, k} : 0 \le n < N,\, 0 \le k < 2^n\}$ yields the orthonormal projection onto step functions constant on each dyadic interval $[j 2^{-N}, (j + 1) 2^{-N})$, so
+\[
+\int_0^1 (\mathbf{1}_{[0, s]} - s)(\mathbf{1}_{[0, t]} - t)\, dx = \min(s, t) - s t = \sum_{n=0}^{N-1} \sum_{k=0}^{2^n - 1} \Delta_{n, k}(s) \Delta_{n, k}(t) + R_N(s, t)
+\]
+with $|R_N(s, t)| \le 2^{-N} \to 0$ as $N \to \infty$.
+
+Fix the canonical bijection $\iota(n, k) = 2^n - 1 + k$ from $\{(n, k) : n \in \mathbb{N},\, 0 \le k < 2^n\}$ onto $\mathbb{N}$. Define the good full-measure event
+\[
+\mathcal{G} = \Bigl\{\omega \in \Omega_0 : \exists N_0 \in \mathbb{N},\, \forall n \ge N_0,\, \forall k < 2^n,\, |\xi_{\iota(n, k)}(\omega)| \le 2 \sqrt{(n + 1) \log 2}\Bigr\}.
+\]
+By the standard Gaussian tail inequality $\mathbb{P}_0(|\xi_i| > u) \le 2 e^{-u^2/2}$ (for $u > 0$), each level $n$ satisfies
+\[
+\mathbb{P}_0\Bigl(\exists k < 2^n,\, |\xi_{\iota(n, k)}| > 2 \sqrt{(n + 1) \log 2}\Bigr) \le 2^n \cdot 2 \exp\bigl(-2 (n + 1) \log 2\bigr) = 2^{-(n + 1)},
+\]
+which is summable over $n \in \mathbb{N}$; hence $\mathbb{P}_0(\Omega_0 \setminus \mathcal{G}) = 0$ by the first Borel--Cantelli lemma. On $\mathcal{G}$, the disjointness of supports at level $n$ gives
+\[
+\sup_{x \in \mathbb{R}} \biggl|\sum_{k=0}^{2^n - 1} \xi_{\iota(n, k)}(\omega) \Delta_{n, k}(x)\biggr| \le 2 \sqrt{(n + 1) \log 2}\, 2^{-(n + 1)/2} \qquad (n \ge N_0),
+\]
+which is summable in $n$. Setting
+\[
+\beta(\omega, x) = \begin{cases} \displaystyle\sum_{n=0}^\infty \sum_{k=0}^{2^n - 1} \xi_{\iota(n, k)}(\omega) \Delta_{n, k}(x), & \omega \in \mathcal{G}, \\ 0, & \omega \notin \mathcal{G}, \end{cases}
+\]
+uniform convergence on $\mathbb{R}$ yields continuous sample paths on $[0, 1]$ with $\beta(\omega, 0) = \beta(\omega, 1) = 0$ for every $\omega \in \Omega_0$, measurability of $\omega \mapsto \beta(\omega, t)$, and for every $t_1, \dots, t_m \in [0, 1]$ and $c_1, \dots, c_m \in \mathbb{R}$ convergence of the characteristic functions of the level-$N$ partial sums to
+\[
+\exp\biggl(-\frac{\theta^2}{2} \sum_{n=0}^\infty \sum_{k=0}^{2^n - 1} \biggl(\sum_{i=1}^m c_i \Delta_{n, k}(t_i)\biggr)^2\biggr) = \exp\biggl(-\frac{\theta^2}{2} \sum_{i, j=1}^m c_i c_j K(t_i, t_j)\biggr),
+\]
+confirming that $(\Omega_0, \mathbb{P}_0, \beta)$ is a standard Brownian bridge process. Forming the $d$-fold product $\Omega_0^d$ with $\mathbb{P}_0^{\otimes d}$ and coordinate bridges $\beta^{(r)}(\omega, x) = \beta(\omega_r, x)$ likewise produces an independent $d$-tuple of Brownian bridges for every $d \in \mathbb{N}$.
+
+\begin{proof}[{Proof of Proposition 1.1}]
+For any continuous process $Y : \Omega \times [0, 1] \to \mathbb{R}$ with measurable point evaluations, Riemann sums $S_n(\omega) = n^{-1} \sum_{j=0}^{n-1} Y(\omega, (j + 1/2)/n) [\mathbf{1}_{(j/n, (j+1)/n)}]$ converge in $\mathcal{X}$ to $[Y(\omega, \cdot)]$ for every $\omega$, so $\omega \mapsto [Y(\omega, \cdot)]$ is measurable into $(\mathcal{X}, \mathcal{B}(\mathcal{X}))$. Existence of $\mu^\beta$, $\mu^{|\beta|}$, and $\mu^{(d)}$ follows by pushing forward $\mathbb{P}_0$ and $\mathbb{P}_0^{\otimes d}$.
+
+For uniqueness, $\mathcal{X} = L^2(0, 1)$ is separable (by smooth approximation in $L^2(0, 1)$, Weierstrass polynomial approximation on $[0, 1]$, and rational approximation of coefficients). For any two realizations $(P_1, B_1)$ and $(P_2, B_2)$ of an independent $d$-tuple of Brownian bridges and any dyadic level $m \ge 1$, the finite-dimensional random vectors $(B_q^{(r)}(\cdot, j/2^m))_{1 \le r \le d,\, 0 \le j \le 2^m}$ ($q = 1, 2$) have identical characteristic functions and hence identical joint laws on $\mathbb{R}^{d (2^m + 1)}$. Consequently, the piecewise-constant Riemann approximations $T_m(B_q)$ (and $T_m(|B_q|)$, $T_m(R_q)$) have identical laws on $\mathcal{X}$ for each $m$. As $m \to \infty$, $T_m(Y_q) \to [Y_q]$ pointwise in $\mathcal{X}$, so $\mathbb{E}_{P_1}[\varphi([Y_1])] = \mathbb{E}_{P_2}[\varphi([Y_2])]$ for all bounded continuous $\varphi : \mathcal{X} \to \mathbb{R}$, which uniquely determines the Borel probability measure on the separable metric space $\mathcal{X}$. Finally, for $d = 1$, $R(\omega, x) = \sqrt{B^{(1)}(\omega, x)^2} = |B^{(1)}(\omega, x)|$, giving $\mu^{(1)} = \mu^{|\beta|}$.
+\end{proof}
+
+\subsection{Bridge pinning decomposition and exact multipoint limit}
+
+The structural tool behind Theorems 1.2, 1.4, 1.5, and 1.7 is the exact Gaussian orthogonal decomposition of $\beta$ with respect to any interior evaluation $\beta_a$ ($a \in (0, 1)$). Define the deterministic pinning profile and pinned bridge
+\[
+\ell_a(x) = \frac{K(a, x)}{a (1 - a)} = \begin{cases} \dfrac{x}{a}, & x \le a, \\[4pt] \dfrac{1 - x}{1 - a}, & x \ge a, \end{cases} \qquad \beta_x^{\mathrm{pin}, a} = \beta_x - \ell_a(x) \beta_a.
+\]
+Note that $0 \le \ell_a(x) \le 1$ for all $x \in [0, 1]$, $\ell_a(0) = \ell_a(1) = 0$, $\ell_a(a) = 1$, and $\beta_a^{\mathrm{pin}, a} = 0$. Moreover, for all $x, y \in [0, 1]$,
+\[
+\mathbb{E}[\beta_a \beta_x^{\mathrm{pin}, a}] = K(a, x) - \ell_a(x) K(a, a) = 0,
+\]
+\[
+K^{\mathrm{pin}, a}(x, y) = \mathbb{E}[\beta_x^{\mathrm{pin}, a} \beta_y^{\mathrm{pin}, a}] = K(x, y) - \frac{K(a, x) K(a, y)}{a (1 - a)}.
+\]
+By joint Gaussianity (checked directly via characteristic functions), for every finite tuple $b_1, \dots, b_m \in [0, 1]$, the random variable $\beta_a \sim \mathcal{N}(0, a(1 - a))$ is independent of the centered Gaussian vector $(\beta_{b_1}^{\mathrm{pin}, a}, \dots, \beta_{b_m}^{\mathrm{pin}, a})$. When $b_j \in (0, 1) \setminus \{a\}$, the conditional variance is strictly positive: for $0 < b < a < 1$,
+\[
+K^{\mathrm{pin}, a}(b, b) = b (1 - b) - \frac{b^2 (1 - a)^2}{a (1 - a)} = \frac{b (a - b)}{a} > 0,
+\]
+and symmetrically for $0 < a < b < 1$,
+\[
+K^{\mathrm{pin}, a}(b, b) = \frac{(b - a)(1 - b)}{1 - a} > 0.
+\]
+Notice in both cases that $0 < K^{\mathrm{pin}, a}(b, b) \le |b - a|$, a bound that will also be crucial in dimensions $d = 1$ (H\"older regime) and $d = 2$. In particular, for any $b \in (0, 1) \setminus \{a\}$, $\mathbb{P}(\beta_b^{\mathrm{pin}, a} = 0) = 0$.
+
+\begin{lemma}[{Single-site boundary extraction with multi-site decoupling}]
+Let $S \subset (0, 1)$ be a finite set and $a \in S$. Then
+\[
+\lim_{\eta \downarrow 0} \frac{1}{\eta} \mathbb{E}\biggl[\tau'\Bigl(\frac{|\beta_a|}{\eta}\Bigr) \prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{|\beta_b|}{\eta}\Bigr)\biggr] = \sqrt{\frac{2}{\pi a (1 - a)}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\sigma_a = \sqrt{a (1 - a)} > 0$ and write $\beta_b = \beta_b^{\mathrm{pin}, a} + \ell_a(b) \beta_a$ for each $b \in S \setminus \{a\}$. Using independence of $\beta_a \sim \mathcal{N}(0, \sigma_a^2)$ and $W = (\beta_b^{\mathrm{pin}, a})_{b \in S \setminus \{a\}}$, Tonelli--Fubini, and the substitution $y = \eta u$ (for $\eta > 0$), we obtain
+\[
+\frac{1}{\eta} \mathbb{E}\biggl[\tau'\Bigl(\frac{|\beta_a|}{\eta}\Bigr) \prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{|\beta_b|}{\eta}\Bigr)\biggr] = \int_{\mathbb{R}} \tau'(|u|)\, \frac{e^{-\eta^2 u^2 / (2 \sigma_a^2)}}{\sqrt{2\pi}\, \sigma_a}\, \mathbb{E}\biggl[\prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{|W_b + \eta \ell_a(b) u|}{\eta}\Bigr)\biggr]\, du.
+\]
+Since $\tau'(|u|) = 0$ for $|u| \ge 1$ and $0 \le \tau \le 1$, the integrand is dominated uniformly in $\eta > 0$ by the integrable function $(\sqrt{2\pi}\, \sigma_a)^{-1} \|\tau'\|_\infty \mathbf{1}_{[-1, 1]}(u)$. For every fixed $u \in \mathbb{R}$ and every realization $\omega$ in the full-measure event $\bigcap_{b \in S \setminus \{a\}} \{W_b \ne 0\}$, we have $|W_b(\omega) + \eta \ell_a(b) u|/\eta \to +\infty$ as $\eta \downarrow 0$, so $\tau(|W_b(\omega) + \eta \ell_a(b) u|/\eta) = 1$ for all sufficiently small $\eta > 0$. By bounded convergence on $\Omega_0$, the inner expectation converges to $1$, and by dominated convergence on $\mathbb{R}$, the integral converges as $\eta \downarrow 0$ to
+\[
+\frac{1}{\sqrt{2\pi}\, \sigma_a} \int_{\mathbb{R}} \tau'(|u|)\, du = \frac{2}{\sqrt{2\pi}\, \sigma_a} \int_0^1 \tau'(u)\, du = \sqrt{\frac{2}{\pi a (1 - a)}}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[{Singular integration by parts for the constant-functional term}]
+For every $h \in D_0^2[0, 1]$, the function $x \mapsto h(x) (x(1 - x))^{-3/2}$ is integrable on $(0, 1)$, and
+\[
+\Lambda_h^{\mu^{|\beta|}}(1) = \int_0^1 h''(x) \sqrt{\frac{2 x (1 - x)}{\pi}}\, dx = -\frac{1}{2 \sqrt{2\pi}} \int_0^1 h(x) \bigl(x (1 - x)\bigr)^{-3/2}\, dx.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $D(1) = 0$ and $\mathbb{E}[|\beta_x|] = \sqrt{2 x (1 - x) / \pi}$ for a centered normal $\beta_x \sim \mathcal{N}(0, x(1 - x))$, Fubini's theorem (justified since $|h''(x)| |\beta_x|$ has finite product expectation $\le \|h''\|_{L^\infty[0, 1]} \mathbb{E}[\||\beta|\|] < \infty$) gives $\Lambda_h^{\mu^{|\beta|}}(1) = \int_0^1 h''(x) \sqrt{2 x (1 - x) / \pi}\, dx$. Set $w(x) = \sqrt{x (1 - x)}$ on $[0, 1]$. On $(0, 1)$, $w$ is smooth with
+\[
+w'(x) = \frac{1 - 2 x}{2 \sqrt{x (1 - x)}}, \qquad w''(x) = -\frac{1}{4} \bigl(x (1 - x)\bigr)^{-3/2}.
+\]
+Since $h \in C^2(\mathbb{R})$ satisfies $h(0) = h(1) = 0$, the mean value theorem yields $|h(x)| \le C_1 \min(x, 1 - x)$ on $[0, 1]$ with $C_1 = \sup_{[0, 1]} |h'|$. Thus $|h(x)| (x(1 - x))^{-3/2} \le 2^{3/2} C_1 (x^{-1/2} + (1 - x)^{-1/2})$ on $(0, 1)$, proving $h (x(1 - x))^{-3/2} \in L^1(0, 1)$. For $0 < \varepsilon < 1/2$, two classical integrations by parts on $[\varepsilon, 1 - \varepsilon]$ yield
+\[
+\int_\varepsilon^{1 - \varepsilon} h''(x) w(x)\, dx = \bigl[h'(x) w(x) - h(x) w'(x)\bigr]_\varepsilon^{1 - \varepsilon} - \frac{1}{4} \int_\varepsilon^{1 - \varepsilon} h(x) \bigl(x (1 - x)\bigr)^{-3/2}\, dx.
+\]
+As $\varepsilon \downarrow 0$, $|h'(\varepsilon) w(\varepsilon)| \le C_1 \sqrt{\varepsilon} \to 0$ and $|h(\varepsilon) w'(\varepsilon)| \le (C_1 \varepsilon) / (2 \sqrt{\varepsilon (1 - \varepsilon)}) \to 0$, and identically at $1 - \varepsilon$. Passing to the limit $\varepsilon \downarrow 0$ by dominated convergence on both sides and multiplying by $\sqrt{2/\pi}$ yields $\sqrt{2/\pi} (-1/4) = -1/(2\sqrt{2\pi})$.
+\end{proof}
+
+\begin{proof}[{Proof of Theorem 1.2}]
+Enumerate $S = \{a_1, \dots, a_k\} \subset (0, 1)$. Since $\tau \in C^\infty(\mathbb{R})$ has $0 \le \tau \le 1$ and bounded derivatives of all orders (as $\tau'$ is compactly supported in $[0, 1]$), the product $g(y_1, \dots, y_k) = \prod_{i=1}^k \tau(y_i / \eta)$ belongs to $C_b^\infty(\mathbb{R}^k)$ with $0 \le g \le 1$ (even for $\eta = 0$, where $y_i / 0 = 0$ and $g \equiv 0$), and $m_{a_i, \delta} \in L^2(0, 1)$ is bounded and compactly supported. Hence $\Phi_{S, \eta, \delta} \in \mathcal{F}C_b^\infty(\mathcal{X})$ and $0 \le \Phi_{S, \eta, \delta} \le 1$, establishing (1).
+
+For (2), fix $\eta > 0$. By the chain and product rules on $\mathcal{X}$,
+\[
+D\Phi_{S, \eta, \delta}(z)([h]) = \frac{1}{\eta} \sum_{a \in S} \langle [m_{a, \delta}], [h]\rangle\, \tau'\Bigl(\frac{\langle [m_{a, \delta}], z\rangle}{\eta}\Bigr) \prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{\langle [m_{a, \delta}], z\rangle}{\eta}\Bigr).
+\]
+Choose $\delta_0 > 0$ so that $[a - \delta, a + \delta] \subset (0, 1)$ for all $a \in S$ and $0 < \delta < \delta_0$. For every continuous function $f$ on $[0, 1]$ and every $a \in S$, substitution $x = a + \delta u$ gives $\int_0^1 m_{a, \delta}(x) f(x)\, dx = Z_\kappa^{-1} \int_{-1}^1 \kappa(u) f(a + \delta u)\, du \to f(a)$ as $\delta \downarrow 0$. Applying this to $f = h$ and pathwise to $f = |\beta(\omega, \cdot)|$, and observing that the integrand in the first term is uniformly bounded by $\eta^{-1} |S| \|h\|_{L^\infty[0, 1]} \|\tau'\|_\infty$ while $|\Phi_{S, \eta, \delta}([|\beta|]) \langle [h''], [|\beta|]\rangle| \le \|[h'']\| \|[|\beta|]\| \in L^1(\mathbb{P}_0)$, dominated convergence gives $\lim_{\delta \downarrow 0} \Lambda_h^{\mu^{|\beta|}}(\Phi_{S, \eta, \delta}) = L_{S, h}(\eta)$ where
+\[
+L_{S, h}(\eta) = \sum_{a \in S} h(a)\, \frac{1}{\eta} \mathbb{E}\biggl[\tau'\Bigl(\frac{|\beta_a|}{\eta}\Bigr) \prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{|\beta_b|}{\eta}\Bigr)\biggr] + \mathbb{E}\biggl[\biggl(\prod_{a \in S} \tau\Bigl(\frac{|\beta_a|}{\eta}\Bigr)\biggr) \langle [h''], [|\beta|]\rangle\biggr].
+\]
+Now let $\eta \downarrow 0$. By Lemma 2.1, the first sum converges to $\sqrt{2/\pi} \sum_{a \in S} h(a)/\sqrt{a(1 - a)}$. Since $\mathbb{P}_0(\beta_a = 0) = 0$ for each $a \in S$, we have $\prod_{a \in S} \tau(|\beta_a|/\eta) \to 1$ almost surely, so by dominated convergence (with majorant $\|[h'']\| \|[|\beta|]\| \in L^1(\mathbb{P}_0)$) the second term converges to $\mathbb{E}[\langle [h''], [|\beta|]\rangle] = \Lambda_h^{\mu^{|\beta|}}(1)$. Combining with Lemma 2.2 establishes (2) and (3).
+\end{proof}
+
+\subsection{Two-sided unboundedness, non-representability, and the unreflected law}
+
+\begin{proof}[{Proof of Theorem 1.3}]
+(1) Observe first that $\Lambda_{-h}^{\mu^{|\beta|}}(F) = -\Lambda_h^{\mu^{|\beta|}}(F)$ for all $F \in \mathcal{F}C_b^\infty(\mathcal{X})$. Hence it suffices to show that whenever $h' \in D_0^2[0, 1]$ takes a strictly positive value at some $x_0 \in [0, 1]$ and $K \in \mathbb{R}$, there exists $F \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F \le 1$ and $\Lambda_{h'}^{\mu^{|\beta|}}(F) > K$: if $h(x_0) > 0$, applying this to $h' = h$ gives $F_+$ while $F_- = 1 - F_+ \in \mathcal{F}C_b^\infty(\mathcal{X})$ obeys $0 \le F_- \le 1$ and $\Lambda_h^{\mu^{|\beta|}}(1 - F_+) = \Lambda_h^{\mu^{|\beta|}}(1) - \Lambda_h^{\mu^{|\beta|}}(F_+) < -M$ once $\Lambda_h^{\mu^{|\beta|}}(F_+) > M + |\Lambda_h^{\mu^{|\beta|}}(1)|$; if $h(x_0) < 0$, apply the same construction to $h' = -h$ and swap $F_+, F_-$.
+
+Since $h'(0) = h'(1) = 0$ and $h'$ is continuous with $h'(x_0) > 0$, we have $x_0 \in (0, 1)$, so there exist $0 < c < d < 1$ and $\delta_0 > 0$ such that $h'(x) \ge \delta_0$ for all $x \in [c, d]$. Put $D' = \Lambda_{h'}^{\mu^{|\beta|}}(1)$ and choose $N \in \mathbb{N}$ with
+\[
+N > \frac{\max(K, 0) + |D'| + 2}{2 \sqrt{2/\pi}\, \delta_0}.
+\]
+Let $S = \{c + ((j + 1/2)/N)(d - c) : 0 \le j < N\} \subset [c, d] \subset (0, 1)$, so $|S| = N$. For every $a \in S$, $\sqrt{a(1 - a)} \le 1/2$ by the arithmetic--geometric mean inequality, hence $h'(a)/\sqrt{a(1 - a)} \ge 2 \delta_0$ and
+\[
+\sqrt{\frac{2}{\pi}} \sum_{a \in S} \frac{h'(a)}{\sqrt{a (1 - a)}} + D' \ge 2 \sqrt{\frac{2}{\pi}}\, \delta_0 N - |D'| > K.
+\]
+By Theorem 1.2(2), choosing $\eta > 0$ small enough yields $L_{S, h'}(\eta) > K$, and then choosing $\delta > 0$ small enough yields $F = \Phi_{S, \eta, \delta} \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F \le 1$ and $\Lambda_{h'}^{\mu^{|\beta|}}(F) > K$.
+
+(2) If $h \equiv 0$ on $[0, 1]$, then $h'' \equiv 0$ on $(0, 1)$, so $[h] = [h''] = 0$ in $\mathcal{X}$ and $\Lambda_h^{\mu^{|\beta|}}(F) = 0 = \int_{\mathcal{X}} F\, d0$. Conversely, if $\Lambda_h^{\mu^{|\beta|}}(F) = \int_{\mathcal{X}} F\, d\nu_+ - \int_{\mathcal{X}} F\, d\nu_-$ for finite Borel measures $\nu_+, \nu_-$ on $\mathcal{X}$ (via the Hahn--Jordan decomposition of a finite signed measure $\nu$), then every $F \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F \le 1$ obeys $|\Lambda_h^{\mu^{|\beta|}}(F)| \le \nu_+(\mathcal{X}) + \nu_-(\mathcal{X}) < \infty$, contradicting (1) unless $h \equiv 0$ on $[0, 1]$.
+
+(3) Suppose $V : \mathcal{B}(\mathcal{X}) \to H'$ has bounded variation and $\Lambda_h^{\mu^{|\beta|}}(F) = (\int_{\mathcal{X}} F\, dV)(u)$ for all $F \in \mathcal{F}C_b^\infty(\mathcal{X})$. For every $F \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F \le 1$, continuity of evaluation at $u$ and the variation inequality for vector integrals give
+\[
+\bigl|\Lambda_h^{\mu^{|\beta|}}(F)\bigr| \le \|u\|_H \biggl\|\int_{\mathcal{X}} F\, dV\biggr\|_{H'} \le \|u\|_H \int_{\mathcal{X}} |F|\, d\|V\| \le \|u\|_H \|V\|(\mathcal{X}) < \infty,
+\]
+contradicting (1) at $M = \|u\|_H \|V\|(\mathcal{X})$. Similarly, if $V$ has finite semivariation and the scalar measure $\langle V, u\rangle = \nu_+ - \nu_-$ with finite positive measures $\nu_+, \nu_-$ satisfies $\Lambda_h^{\mu^{|\beta|}}(F) = \int_{\mathcal{X}} F\, d\nu_+ - \int_{\mathcal{X}} F\, d\nu_-$ on $\mathcal{F}C_b^\infty(\mathcal{X})$, then $|\Lambda_h^{\mu^{|\beta|}}(F)| \le \nu_+(\mathcal{X}) + \nu_-(\mathcal{X}) < \infty$ for all $0 \le F \le 1$, again contradicting (1).
+
+(4) Fix a nonzero $h_0 \in C_c^\infty(0, 1)$, for example $h_0(x) = \kappa(4 x - 2)$, which is smooth, has support $[1/4, 3/4] \subset (0, 1)$, and satisfies $h_0(1/2) = \kappa(0) = 1 > 0$. For any Hilbert space $H$, continuous injection $j : H \to \mathcal{X}$ with $\{[h] : h \in C_c^\infty(0, 1)\} \subseteq j(H)$, pick $u \in H$ with $j(u) = [h_0]$; since $\mathcal{F}C_b^\infty(\mathcal{X}) \subseteq \mathcal{F}C_b^1(\mathcal{X})$, part (3) rules out any representing $H'$-valued vector measure $V$ of bounded variation. Together with Proposition 1.1 this refutes the existence of such $(H, j, V)$ for $\mu^{|\beta|}$.
+
+Finally, we verify the unreflected Cameron--Martin formula $\Lambda_h^{\mu^\beta}(F) = 0$ for all $h \in D_0^2[0, 1]$ and $F \in C_b^1(\mathcal{X})$ (hence all $F \in \mathcal{F}C_b^1(\mathcal{X})$). First, for every $g \in \mathcal{X}$, the Gaussian random variable $X_g = \langle g, [\beta]\rangle$ has law $\mathcal{N}(0, Q(g))$ where $Q(g) = \int_0^1 \int_0^1 g(s) g(t) K(s, t)\, ds\, dt$, by Riemann approximation on continuous $g$ and $L^2$ density. Applying this to $g = -[h'']$ for $h \in D_0^2[0, 1]$: for every $t \in [0, 1]$, two integrations by parts with $h(0) = h(1) = 0$ yield
+\[
+\int_0^1 (-h''(s)) K(s, t)\, ds = -(1 - t) \int_0^t s h''(s)\, ds - t \int_0^1 (1 - s) h''(s)\, ds + t \int_0^t (1 - s) h''(s)\, ds = h(t),
+\]
+so $Q(-[h'']) = \int_0^1 (-h''(t)) h(t)\, dt = \int_0^1 h'(t)^2\, dt$ and $\mathrm{Cov}(\langle g, [\beta]\rangle, X_h) = \langle g, [h]\rangle$ for all $g \in \mathcal{X}$, where $X_h = -\langle [h''], [\beta]\rangle$. For every $t \in \mathbb{R}$, the tilted probability measure $dP_t = \exp(t X_h - (t^2/2) \|h'\|^2)\, d\mathbb{P}_0$ pushes $[\beta]$ forward to the law of $[\beta] + t [h]$: decomposing any $g \in \mathcal{X}$ orthogonally against $-[h'']$ in the covariance form $Q$ (using bivariate characteristic functions to establish independence of $X_h$ and $\langle g - c [h''], [\beta]\rangle$) shows that the characteristic functions of $\langle g, [\beta]\rangle$ under $P_t$ and of $\langle g, [\beta] + t [h]\rangle$ under $\mathbb{P}_0$ both equal $\exp(i t \langle g, [h]\rangle - Q(g)/2)$, which extends to all finite cylinder vectors and hence yields the Cameron--Martin shift identity
+\[
+\mathbb{E}_{\mu^\beta}\bigl[F(z + t [h])\bigr] = \mathbb{E}_{\mu^\beta}\Bigl[F(z) \exp\Bigl(-t \langle [h''], z\rangle - \frac{t^2}{2} \|h'\|^2\Bigr)\Bigr] \qquad (t \in \mathbb{R}).
+\]
+Differentiating both sides at $t = 0$ under the integral sign (justified by $|DF(z)([h])| \le M_1 \|[h]\|$ on the left and the integrable Gaussian exponential majorant $M_0 (1 + |\langle [h''], z\rangle|) e^{|\langle [h''], z\rangle|}$ for $|t| \le 1$ on the right) yields $\int_{\mathcal{X}} DF(z)([h])\, d\mu^\beta(z) = -\int_{\mathcal{X}} F(z) \langle [h''], z\rangle\, d\mu^\beta(z)$, that is, $\Lambda_h^{\mu^\beta}(F) = 0$. Taking $H = \mathcal{X}$, $j = \mathrm{id}_{\mathcal{X}}$, and $V = 0$ trivially yields a bounded-variation representation.
+\end{proof}
+
+\section{\texorpdfstring{Order-One Structure, Zero-Hit Localization, Local $L^2$-Ball Divergence, and H\"older Blow-Up}{Order-One Structure, Zero-Hit Localization, Local L2-Ball Divergence, and Holder Blow-Up}}
+
+In this section we prove the four parts of Theorem 1.4.
+
+\subsection{Exact second moment and zero-hit localization}
+
+\begin{proof}[{Proof of Theorem~1.4(1)--(2)}]
+For any $d$-dimensional Bessel bridge $R = (\sum_{r=1}^d (\beta^{(r)})^2)^{1/2}$, Tonelli's theorem gives
+\[
+\int_{\mathcal{X}} \|z\|^2\, d\mu^{(d)}(z) = \int_0^1 \sum_{r=1}^d \mathbb{E}\bigl[(\beta_x^{(r)})^2\bigr]\, dx = d \int_0^1 x (1 - x)\, dx = \frac{d}{6}.
+\]
+Specializing to $d = 1$ ($\mu^{(1)} = \mu^{|\beta|}$) gives $\int_{\mathcal{X}} \|z\|^2\, d\mu^{|\beta|}(z) = 1/6$. By Jensen's inequality (or Cauchy--Schwarz against $1$ under the probability measure $\mu^{|\beta|}$), $\int_{\mathcal{X}} \|z\|\, d\mu^{|\beta|}(z) \le (1/6)^{1/2} = 1/\sqrt{6}$. Hence for every $F \in C_b^1(\mathcal{X})$ with $|F| \le M_0$ and $\|DF\|_{\mathcal{X}'} \le M_1$,
+\[
+\bigl|\Lambda_h^{\mu^{|\beta|}}(F)\bigr| \le \int_{\mathcal{X}} M_1 \|[h]\|\, d\mu^{|\beta|} + \int_{\mathcal{X}} M_0 \|[h'']\| \|z\|\, d\mu^{|\beta|}(z) \le \|[h]\| M_1 + \frac{\|[h'']\|}{\sqrt{6}} M_0,
+\]
+proving (1). (Notice that taking $F \equiv M_0$ and any sequence $h_n$ reveals the factor $1/\sqrt{6} = (\mathbb{E}_{\mu^{|\beta|}}[\|z\|^2])^{1/2}$ as the exact $L^2$-norm of $z$ under $\mu^{|\beta|}$.)
+
+For (2), let $h \in C_c^2(0, 1)$ have $\mathrm{supp}(h) \subseteq [c, d] \subset (0, 1)$, let $\varepsilon > 0$, and let $F \in C_b^1(\mathcal{X})$ (with $|F| \le M_0$ and $\|DF\|_{\mathcal{X}'} \le M_1$) vanish on every $[f]$ ($f \in C_0[0, 1]$) satisfying $\min_{x \in [c, d]} |f(x)| \le \varepsilon$. If $c = d$, then $h \equiv 0$ by continuity and $\Lambda_h^{\mu^{|\beta|}}(F) = 0$ immediately; assume $c < d$. Decompose the continuous bridge sample paths on $[c, d]$ into the two disjoint open-sign events
+\[
+A_+ = \bigl\{\omega \in \Omega_0 : \forall x \in [c, d],\, \beta(\omega, x) > 0\bigr\}, \qquad A_- = \bigl\{\omega \in \Omega_0 : \forall x \in [c, d],\, \beta(\omega, x) < 0\bigr\},
+\]
+and their complement $A_0 = \{\omega \in \Omega_0 : \exists x \in [c, d],\, \beta(\omega, x) = 0\}$. Define the positive-branch functional $G_+(z) = F(|z|) \mathbf{1}_{\{\int_c^d z(x)\, dx > 0\}}$ on $\mathcal{X}$, which is bounded and Borel measurable since $z \mapsto |z|$ and $z \mapsto \langle [\mathbf{1}_{(c, d)}], z\rangle$ are continuous on $\mathcal{X}$. Note that whenever $f \in C_0[0, 1]$ has $F([|f|]) \ne 0$, one has $|f(x)| > \varepsilon$ for all $x \in [c, d]$, so by connectedness of $[c, d]$ either $f > \varepsilon$ on $[c, d]$ (and $\int_c^d f > 0$) or $f < -\varepsilon$ on $[c, d]$ (and $\int_c^d f < 0$).
+
+Apply the Cameron--Martin shift identity for $\mu^\beta$ (from Section 2.3) to $G_+$: for every $t \in \mathbb{R}$,
+\[
+\mathbb{E}\bigl[G_+([\beta + t h])\bigr] = \mathbb{E}\Bigl[G_+([\beta]) \exp\Bigl(-t \langle [h''], [\beta]\rangle - \frac{t^2}{2} \|h'\|^2\Bigr)\Bigr].
+\]
+Set $t_0 = \varepsilon / (2 (\|h\|_{L^\infty} + 1)) > 0$. For each $\omega \in \Omega_0$, let $m(\omega) = \min_{x \in [c, d]} |\beta(\omega, x)|$ and inspect $t \mapsto G_+([\beta(\omega, \cdot) + t h])$ on $(-t_0, t_0)$:
+\begin{itemize}[leftmargin=2em]
+\item If $m(\omega) \le \varepsilon / 2$, then $\min_{x \in [c, d]} |\beta(\omega, x) + t h(x)| \le \varepsilon / 2 + |t| \|h\|_{L^\infty} < \varepsilon$ for all $|t| < t_0$, so $G_+([\beta(\omega, \cdot) + t h]) = 0$ identically on $(-t_0, t_0)$, with derivative $0$ at $t = 0$.
+\item If $m(\omega) > \varepsilon / 2$ and $\omega \in A_-$, then $\beta(\omega, x) + t h(x) < -\varepsilon / 2 + \varepsilon / 2 = 0$ for all $x \in [c, d]$ and $|t| < t_0$, so $\int_c^d (\beta + t h) < 0$ and again $G_+([\beta(\omega, \cdot) + t h]) = 0$ identically on $(-t_0, t_0)$, with derivative $0$ at $t = 0$.
+\item If $m(\omega) > \varepsilon / 2$ and $\omega \in A_+$, then $\beta(\omega, x) + t h(x) > 0$ for all $x \in [c, d]$ and $|t| < t_0$, while $h(x) = 0$ for $x \notin [c, d]$; hence $\int_c^d (\beta + t h) > 0$ and $|\beta(\omega, x) + t h(x)| = |\beta(\omega, x)| + t h(x)$ for \emph{every} $x \in [0, 1]$, giving $G_+([\beta(\omega, \cdot) + t h]) = F([|\beta(\omega, \cdot)|] + t [h])$ on $(-t_0, t_0)$, with derivative $DF([|\beta(\omega, \cdot)|])([h])$ at $t = 0$ and difference quotients bounded by $M_1 \|[h]\|$.
+\end{itemize}
+
+Notice moreover that when $\omega \in A_+$ and $m(\omega) \le \varepsilon / 2$, we also have $F([|\beta(\omega, \cdot)|] + t [h]) = 0$ for all $|t| < t_0$, so $DF([|\beta(\omega, \cdot)|])([h]) = 0$ there as well. Likewise, on $A_+$, $\beta = |\beta|$ on $[c, d] \supseteq \mathrm{supp}(h'')$, so $G_+([\beta]) \langle [h''], [\beta]\rangle = \mathbf{1}_{A_+} F([|\beta|]) \langle [h''], [|\beta|]\rangle$, whereas outside $A_+$ one has $G_+([\beta]) = 0$. Differentiating the Cameron--Martin identity at $t = 0$ by dominated convergence yields
+\[
+\mathbb{E}\Bigl[\mathbf{1}_{A_+} \bigl(DF([|\beta|])([h]) + F([|\beta|]) \langle [h''], [|\beta|]\rangle\bigr)\Bigr] = 0.
+\]
+Replacing $\beta$ by $-\beta$ (which has the same law, swaps $A_+$ with $A_-$, and leaves $[|\beta|]$ unchanged) yields the same vanishing expectation on $A_-$. Finally, on $A_0$, we have $m(\omega) = 0 \le \varepsilon / 2$, so both $F([|\beta(\omega, \cdot)|]) = 0$ and $F([|\beta(\omega, \cdot)|] + t [h]) = 0$ for all $|t| < t_0$ (as $||\beta(\omega, x_*)| + t h(x_*)| = |t h(x_*)| < \varepsilon$ at any zero $x_* \in [c, d]$), whence $DF([|\beta(\omega, \cdot)|])([h]) = 0$ on $A_0$ too. Summing over the partition $\Omega_0 = A_+ \sqcup A_- \sqcup A_0$ gives $\Lambda_h^{\mu^{|\beta|}}(F) = 0$.
+\end{proof}
+
+\subsection{\texorpdfstring{Local $L^2$-ball infinite variation via pinned-bridge small balls}{Local L2-ball infinite variation via pinned-bridge small balls}}
+
+To prove Theorem 1.4(3), we need a uniform lower bound on the probability that a standard Brownian bridge stays inside a small sup-norm tube, which we prove directly from the L\'evy--Ciesielski--Schauder series (and reuse in Section 5 for uniform-norm supports).
+
+\begin{lemma}[{Uniform-norm small-ball positivity for the Brownian bridge}]
+For every $f \in C_0[0, 1]$ and every $\varepsilon > 0$,
+\[
+\mathbb{P}_0\Bigl(\sup_{x \in [0, 1]} |\beta(\omega, x) - f(x)| < \varepsilon\Bigr) > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+First approximate $f$ uniformly on $[0, 1]$ to within $\varepsilon / 2$ by a finite Schauder partial sum $f_N(x) = \sum_{n=0}^{N-1} \sum_{k=0}^{2^n - 1} a_{n, k} \Delta_{n, k}(x)$: namely, let $f_N$ be the continuous piecewise-affine interpolation of $f$ at the dyadic nodes $j / 2^N$ ($0 \le j \le 2^N$). Since $f(0) = f(1) = 0$ and each increment $f_{n+1} - f_n$ is a linear combination of $\{\Delta_{n, k} : 0 \le k < 2^n\}$, uniform continuity of $f$ on $[0, 1]$ yields $\sup_{[0, 1]} |f - f_N| < \varepsilon / 2$ for large $N$. Next enlarge $N$ if necessary so that $\sum_{n=N}^\infty 2 \sqrt{(n + 2) \log 2}\, 2^{-(n + 1)/2} < \varepsilon / 4$. Put $M_N = 2^N - 1$ (the number of indices $\iota(n, k)$ with $n < N$) and $\delta = \varepsilon / (4 (M_N + 1))$. Consider the intersection of the finite-coordinate event $A_{\mathrm{low}} = \bigcap_{n < N,\, k < 2^n} \{|\xi_{\iota(n, k)} - a_{n, k}| < \delta\}$ and the tail event $A_{\mathrm{high}} = \bigcap_{n \ge N} \bigcap_{k < 2^n} \{|\xi_{\iota(n, k)}| \le 2 \sqrt{(n + 2) \log 2}\}$. Because the two index sets are disjoint, $A_{\mathrm{low}}$ and $A_{\mathrm{high}}$ are independent under $\mathbb{P}_0$. Since the standard normal density is strictly positive on every nonempty open interval, $\mathbb{P}_0(A_{\mathrm{low}}) = \prod_{n < N,\, k < 2^n} \mathbb{P}_0(|\xi_{\iota(n, k)} - a_{n, k}| < \delta) > 0$. By the Gaussian tail union bound,
+\[
+\mathbb{P}_0(\Omega_0 \setminus A_{\mathrm{high}}) \le \sum_{n=N}^\infty 2^n \cdot 2 \exp\bigl(-2 (n + 2) \log 2\bigr) = \sum_{n=N}^\infty 2^{-(n + 3)} = 2^{-(N + 2)} \le \frac{1}{4},
+\]
+so $\mathbb{P}_0(A_{\mathrm{high}}) \ge 3/4 > 0$ and $\mathbb{P}_0(A_{\mathrm{low}} \cap A_{\mathrm{high}}) > 0$. On $A_{\mathrm{low}} \cap A_{\mathrm{high}} \subseteq \mathcal{G}$, since $|\Delta_{n, k}(x)| \le 1$, we have $\sup_{[0, 1]} |\beta(\omega, \cdot) - f_N| \le M_N \delta + \varepsilon / 4 < \varepsilon / 2$, hence $\sup_{[0, 1]} |\beta(\omega, \cdot) - f| < \varepsilon$.
+\end{proof}
+
+\begin{proof}[{Proof of Theorem 1.4(3)}]
+Let $h \in D_0^2[0, 1]$ be nonzero on $[0, 1]$, let $r > 0$, and let $M \in \mathbb{R}$. Replacing $h$ by $-h$ if necessary (which preserves $|\Lambda_h^{\mu^{|\beta|}}(F)|$), fix $0 < c < d < 1$ and $\delta_0 > 0$ with $h(x) \ge \delta_0$ on $[c, d]$. Define a smooth radial $L^2$-ball cutoff $\chi_r : \mathcal{X} \to [0, 1]$ by
+\[
+\chi_r(z) = 1 - \tau\biggl(\frac{4 \|z\|^2 - r^2}{2 r^2}\biggr).
+\]
+Because $z \mapsto \|z\|^2$ is $C^\infty$ on the real Hilbert space $\mathcal{X}$ with derivative $2 \langle z, \cdot\rangle$, we have $\chi_r \in C_b^1(\mathcal{X})$, $0 \le \chi_r \le 1$, $\chi_r(z) = 1$ whenever $\|z\| \le r/2$, $\chi_r(z) = 0$ whenever $\|z\| \ge \sqrt{3}\, r / 2$ (hence for all $z \notin B_{\mathcal{X}}(0, r)$), and $\sup_z \|D\chi_r(z)\|_{\mathcal{X}'} = C_\chi < \infty$.
+
+By Lemma 3.1 applied to $f = 0$ and $\varepsilon = r/4$, the constant $p_0 = \mathbb{P}_0(\sup_{x \in [0, 1]} |\beta_x| < r/4)$ is strictly positive. For \emph{every} $a \in (0, 1)$ and every $\omega$ in that event, since $0 \le \ell_a(x) \le 1$,
+\[
+|\beta_x^{\mathrm{pin}, a}(\omega)| = |\beta_x(\omega) - \ell_a(x) \beta_a(\omega)| \le |\beta_x(\omega)| + |\beta_a(\omega)| < \frac{r}{2} \qquad (x \in [0, 1]),
+\]
+so $\|[|\beta^{\mathrm{pin}, a}(\omega)|]\| \le r/2$ and therefore $\mathbb{E}[\chi_r([|\beta^{\mathrm{pin}, a}|])] \ge p_0$ uniformly in $a \in (0, 1)$.
+
+Now consider the localized product $F_{S, \eta, \delta}(z) = \chi_r(z) \Phi_{S, \eta, \delta}(z) \in C_b^1(\mathcal{X})$, which satisfies $0 \le F_{S, \eta, \delta} \le 1$ and vanishes outside $B_{\mathcal{X}}(0, r)$. By the product rule,
+\begin{align*}
+\Lambda_h^{\mu^{|\beta|}}(F_{S, \eta, \delta})
+&= \mathbb{E}\bigl[\chi_r([|\beta|])\, D\Phi_{S, \eta, \delta}([|\beta|])([h])\bigr] \\
+&\quad + \mathbb{E}\bigl[\Phi_{S, \eta, \delta}([|\beta|]) \bigl(D\chi_r([|\beta|])([h]) + \chi_r([|\beta|]) \langle [h''], [|\beta|]\rangle\bigr)\bigr].
+\end{align*}
+The second term is bounded in absolute value uniformly in $S, \eta, \delta$ by $D_r = C_\chi \|[h]\| + \|[h'']\|/\sqrt{6}$. In the first term, letting $\delta \downarrow 0$ for fixed $\eta > 0$ gives $\sum_{a \in S} h(a) I_a(\eta)$ with
+\[
+I_a(\eta) = \frac{1}{\eta} \mathbb{E}\biggl[\chi_r([|\beta|])\, \tau'\Bigl(\frac{|\beta_a|}{\eta}\Bigr) \prod_{b \in S \setminus \{a\}} \tau\Bigl(\frac{|\beta_b|}{\eta}\Bigr)\biggr].
+\]
+Decompose $I_a(\eta)$ by replacing $\chi_r([|\beta|])$ with $W_a = \chi_r([|\beta^{\mathrm{pin}, a}|])$ and then replacing $\prod_{b \in S \setminus \{a\}} \tau(|\beta_b|/\eta)$ with $1$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+\item Whenever $\tau'(|\beta_a|/\eta) \ne 0$, we have $|\beta_a| \le \eta$, so $\|[|\beta|] - [|\beta^{\mathrm{pin}, a}|]\| \le \|[\beta - \beta^{\mathrm{pin}, a}]\| = |\beta_a| \|[\ell_a]\| \le \eta$ and $|\chi_r([|\beta|]) - W_a| \le C_\chi \eta$; hence the first difference is bounded by $C_\chi \eta \cdot \eta^{-1} \mathbb{E}[\tau'(|\beta_a|/\eta)] \to 0$ as $\eta \downarrow 0$.
+\item Since $0 \le W_a \le 1$, $\tau' \ge 0$, and $0 \le 1 - \prod_{b \in S \setminus \{a\}} \tau(|\beta_b|/\eta) \le 1$, the second difference is bounded by $\eta^{-1} \mathbb{E}[\tau'(|\beta_a|/\eta)] - \eta^{-1} \mathbb{E}[\tau'(|\beta_a|/\eta) \prod_{b \in S \setminus \{a\}} \tau(|\beta_b|/\eta)] \to 0$ by Lemma 2.1.
+\item Because $\beta_a$ is independent of the $\mathcal{X}$-valued random variable $[\beta^{\mathrm{pin}, a}]$ (checked via finite-dimensional projections and Riemann approximation), the remaining term factorizes as $(\eta^{-1} \mathbb{E}[\tau'(|\beta_a|/\eta)]) \mathbb{E}[W_a] \to \sqrt{2 / (\pi a (1 - a))}\, \mathbb{E}[W_a]$.
+\end{enumerate}
+
+Since $h(a) \ge \delta_0$, $\sqrt{a(1 - a)} \le 1/2$, and $\mathbb{E}[W_a] \ge p_0 > 0$, we obtain
+\[
+\lim_{\eta \downarrow 0} \lim_{\delta \downarrow 0} \mathbb{E}\bigl[\chi_r([|\beta|])\, D\Phi_{S, \eta, \delta}([|\beta|])([h])\bigr] = \sqrt{\frac{2}{\pi}} \sum_{a \in S} \frac{h(a)}{\sqrt{a (1 - a)}} \mathbb{E}[W_a] \ge 2 \sqrt{\frac{2}{\pi}}\, \delta_0 p_0 |S|.
+\]
+Choosing $|S| = N$ on $[c, d]$ with $2 \sqrt{2/\pi}\, \delta_0 p_0 N > \max(M, 0) + D_r + 1$, then small $\eta > 0$ and small $\delta > 0$, gives $|\Lambda_h^{\mu^{|\beta|}}(F_{S, \eta, \delta})| > M$.
+\end{proof}
+
+\subsection{\texorpdfstring{Fractional H\"older blow-up across $0 \le \alpha < 2/5$}{Fractional Holder blow-up across 0 <= alpha < 2/5}}
+
+\begin{proof}[{Proof of Theorem 1.4(4)}]
+Fix a nonzero $h \in D_0^2[0, 1]$ and $\alpha \in [0, 2/5)$. When $\alpha = 0$, Theorem 1.3(1) produces $F_+ \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F_+ \le 1$ and $\Lambda_h^{\mu^{|\beta|}}(F_+) > 2 \max(M, 0) + 1$, and $F = \frac{1}{2} F_+$ satisfies $|F| \le 1/2 \le 1$, $|F(z_1) - F(z_2)| \le 1/2 \le 1 = \|z_1 - z_2\|^0$, and $|\Lambda_h^{\mu^{|\beta|}}(F)| > M$. Assume therefore that $0 < \alpha < 2/5$, and (replacing $h$ by $-h$ if needed) fix $0 < c < d < 1$ and $\delta_0 > 0$ such that $h(x) \ge \delta_0$ on $[c, d]$.
+
+\emph{Step 1: Orthogonality-improved $C_b^\alpha(\mathcal{X})$ bound.} Let $C_1 = \sup_{\mathbb{R}} |\tau'| > 0$, and note that whenever $S \subset (0, 1)$ is finite and $\eta, \delta > 0$ satisfy $2 \delta \le |a - b|$ for all distinct $a, b \in S$, the mollifiers $m_{a, \delta}$ ($a \in S$) have pairwise disjoint open supports $(a - \delta, a + \delta)$ and are therefore pairwise orthogonal in $\mathcal{X}$, each with norm $\|[m_{a, \delta}]\| \le (\sqrt{2} / Z_\kappa) \delta^{-1/2}$ (since $0 \le \kappa \le 1$ on $(-1, 1)$). For all $z_1, z_2 \in \mathcal{X}$, telescoping the product across $a \in S$ with $0 \le \tau \le 1$, applying Cauchy--Schwarz in $\mathbb{R}^{|S|}$, and invoking pairwise orthogonality of $\{[m_{a, \delta}]\}_{a \in S}$ gives
+\[
+\bigl|\Phi_{S, \eta, \delta}(z_1) - \Phi_{S, \eta, \delta}(z_2)\bigr| \le \frac{C_1}{\eta} \sum_{a \in S} \bigl|\langle [m_{a, \delta}], z_1 - z_2\rangle\bigr| \le \frac{C_1 (\sqrt{2} / Z_\kappa) \sqrt{|S|}}{\eta \sqrt{\delta}}\, \|z_1 - z_2\|.
+\]
+Since also $|\Phi_{S, \eta, \delta}(z_1) - \Phi_{S, \eta, \delta}(z_2)| \le 1$, raising the two bounds to powers $\alpha$ and $1 - \alpha$ gives $|\Phi_{S, \eta, \delta}(z_1) - \Phi_{S, \eta, \delta}(z_2)| \le L_{S, \eta, \delta}^\alpha \|z_1 - z_2\|^\alpha$, where $L_{S, \eta, \delta} = (C_1 + 1)(\sqrt{2}/Z_\kappa) \sqrt{|S| + 1} / (\eta \sqrt{\delta})$. Setting $A_{S, \eta, \delta} = \max(1, L_{S, \eta, \delta}^\alpha) \ge 1$, the normalized probe $F = A_{S, \eta, \delta}^{-1} \Phi_{S, \eta, \delta} \in \mathcal{F}C_b^\infty(\mathcal{X})$ obeys the $C_b^\alpha(\mathcal{X})$ bound with constant $1$.
+
+\emph{Step 2: Two-scale power laws and $2 p$-th Gaussian moment mollifier tail.} Because $0 < \alpha < 2/5$, the margin $\Delta = 1 - (5/2) \alpha$ is strictly positive. Set $\theta = \Delta / (6 \alpha) > 0$, and for $N \ge 1$ take the uniform grid $S_N = \{a_j = c + ((j + 1/2)/N)(d - c) : 0 \le j < N\}$ together with
+\[
+\eta_N = N^{-\gamma}, \quad \gamma = 1 + \theta, \qquad \delta_N = N^{-\beta}, \quad \beta = 2 + 4 \theta.
+\]
+Then $\beta > 1$ ensures $2 \delta_N \le (d - c)/N = |a_{j+1} - a_j|$ and $[a_j - \delta_N, a_j + \delta_N] \subset [c, d] \subset (0, 1)$ for all large $N$ (with $\langle [m_{a_j, \delta_N}], [h]\rangle \ge \delta_0$ since $h \ge \delta_0$ on $[c, d]$), and $\beta - 2 \gamma = 2 \theta > 0$. Choose an integer $p \ge 1$ such that $2 p \theta > 2$. For every centered Gaussian $Z \sim \mathcal{N}(0, v)$ ($v \ge 0$), $\mathbb{E}[Z^{2 p}] = K_p v^p$ for a constant $K_p > 0$ depending only on $p$. For any $a, b \in (0, 1)$ and $|x - b| \le \delta_N$, the pinned-bridge increment $\beta_x^{\mathrm{pin}, a} - \beta_b^{\mathrm{pin}, a}$ is centered Gaussian of variance at most $|x - b| \le \delta_N$ (since $\mathrm{Var}(\beta_x^{\mathrm{pin}, a} - \beta_b^{\mathrm{pin}, a}) \le \mathrm{Var}(\beta_x - \beta_b) = |x - b| (1 - |x - b|) \le |x - b|$). By Jensen's inequality with respect to the probability density $m_{b, \delta_N}(x)\, dx$, Tonelli's theorem, and Markov's inequality, for every $u > 0$,
+\[
+\mathbb{P}_0\biggl(\int_0^1 m_{b, \delta_N}(x) \bigl|\beta_x^{\mathrm{pin}, a} - \beta_b^{\mathrm{pin}, a}\bigr|\, dx > u\biggr) \le u^{-2 p} \int_0^1 m_{b, \delta_N}(x) \mathbb{E}_0\bigl[(\beta_x^{\mathrm{pin}, a} - \beta_b^{\mathrm{pin}, a})^{2 p}\bigr]\, dx \le K_p \Bigl(\frac{\delta_N}{u^2}\Bigr)^p.
+\]
+
+\emph{Step 3: Quantitative single-site lower bound and net divergence.} Choose $u_0 \in (0, 1)$ and $\rho > 0$ with $[u_0 - \rho, u_0 + \rho] \subset (0, 1)$ and $\tau'(u) \ge m_0 > 0$ on $[u_0 - \rho, u_0 + \rho]$. Fix $0 \le j < N$ and condition on $\beta_{a_j} = y$ via $\beta_x = \beta_x^{\mathrm{pin}, a_j} + \ell_{a_j}(x) y$, which is independent of $\beta_{a_j} \sim \mathcal{N}(0, a_j(1 - a_j))$. For every $y$ with $|y| \in [(u_0 - \rho/2) \eta_N, (u_0 + \rho/2) \eta_N] \subset (0, \eta_N)$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+\item Since $|\ell_{a_j}(x) - \ell_{a_j}(a_i)| \le m_*^{-1} \delta_N$ for $|x - a_i| \le \delta_N$ (with $m_* = \min(c, 1 - d)$) and $\delta_N \eta_N^{-1} = N^{-1 - 3\theta} \ll \eta_N$, the deterministic pinning drift contributes less than $(\rho / 4) \eta_N$ for large $N$. By Step 2 at $u = \min(\rho/4, 1/2) \eta_N$, the union probability over all $0 \le i < N$ that the pinned-bridge mollifier oscillation at $a_i$ exceeds $u$ is at most $N K_p (c_3^{-2} \delta_N \eta_N^{-2})^p = K_p c_3^{-2 p} N^{1 - 2 p \theta} \to 0$ (as $2 p \theta > 2$).
+\item For each $i \ne j$, $\beta_{a_i}^{\mathrm{pin}, a_j} \sim \mathcal{N}(0, v_{i, j})$ with $v_{i, j} \ge m_* |a_i - a_j| = m_* (d - c) |i - j| / N$, so the union probability over all $i \ne j$ that $|\beta_{a_i}^{\mathrm{pin}, a_j}| < 3 \eta_N$ is at most
+\[
+\sum_{i \ne j} \frac{6 \eta_N}{\sqrt{2\pi m_* (d - c) |i - j| / N}} \le C_2 \eta_N N^{1/2} \sum_{r=1}^N r^{-1/2} \le 2 C_2 \eta_N N = 2 C_2 N^{-\theta} \to 0.
+\]
+\item On the joint complement of (1) and (2)---which has probability at least $1/2$ for all large $N$, uniformly in $j$ and $y$---the triangle inequality gives $\langle [m_{a_j, \delta_N}], [|\beta|]\rangle / \eta_N \in [u_0 - \rho, u_0 + \rho]$ (so $\tau' \ge m_0$) and $\langle [m_{a_i, \delta_N}], [|\beta|]\rangle \ge \eta_N$ for all $i \ne j$ (so $\tau = 1$). Integrating over $|y| \in [(u_0 - \rho/2) \eta_N, (u_0 + \rho/2) \eta_N]$ against the $\mathcal{N}(0, a_j(1 - a_j))$ density produces a uniform site lower bound $c_1 > 0$, whence
+\[
+\Lambda_h^{\mu^{|\beta|}}(\Phi_{S_N, \eta_N, \delta_N}) \ge c_1 \delta_0 N - \frac{\|[h'']\|}{\sqrt{6}}
+\]
+\end{enumerate}
+for all large $N$.
+
+Finally, by Step 1, $A_N = A_{S_N, \eta_N, \delta_N} \le C_0 N^{\alpha (1/2 + \gamma + \beta/2)} = C_0 N^{\alpha (5/2 + 3 \theta)} = C_0 N^{(5/2) \alpha + \Delta / 2}$ (since $3 \alpha \theta = \Delta / 2$). Because $1 - ((5/2) \alpha + \Delta / 2) = \Delta / 2 > 0$, the normalized probe $F_N = A_N^{-1} \Phi_{S_N, \eta_N, \delta_N}$ satisfies
+\[
+\Lambda_h^{\mu^{|\beta|}}(F_N) \ge \frac{c_1 \delta_0}{C_0}\, N^{\Delta / 2} - \frac{\|[h'']\|}{\sqrt{6}} \longrightarrow +\infty \qquad (N \to \infty).
+\]
+Taking $N$ sufficiently large gives $|\Lambda_h^{\mu^{|\beta|}}(F_N)| > M$, completing the proof of Theorem 1.4.
+\end{proof}
+
+\section{\texorpdfstring{Critical Planar Dimension $d = 2$ Bessel Bridge}{Critical Planar Dimension d = 2 Bessel Bridge}}
+
+We now prove Theorem 1.5 for the two-dimensional Bessel bridge law $\mu^{(2)}$, realized on $\Omega_0^2$ under $\mathbb{P}_2 = \mathbb{P}_0 \otimes \mathbb{P}_0$ as the pushforward of $R(\omega, x) = (\beta^{(1)}(\omega, x)^2 + \beta^{(2)}(\omega, x)^2)^{1/2}$.
+
+\subsection{Logarithmic off-site survival for two-dimensional pinned bridges}
+
+\begin{lemma}[{Uniform off-site survival at the logarithmic scale}]
+Fix $0 < c < d < 1$, set $m_* = \min(c, 1 - d) > 0$ and $c_0 = \sqrt{m_* (d - c)} / 8 > 0$. For $N \ge 2$, set
+\[
+\eta_N = \frac{c_0}{\sqrt{N \log(N + 2)}}, \qquad a_k = c + \frac{k + 1/2}{N} (d - c) \quad (0 \le k < N).
+\]
+Fix $0 \le k < N$, and let $(W^{(1)}, W^{(2)})$ be two independent copies of the pinned Brownian bridge $(\beta_{a_j}^{\mathrm{pin}, a_k})_{j \ne k}$. Then for all $(y_1, y_2) \in \mathbb{R}^2$,
+\[
+\mathbb{E}\biggl[\prod_{j \ne k} \tau\biggl(\frac{\sqrt{(W_j^{(1)} + \ell_{a_k}(a_j) y_1)^2 + (W_j^{(2)} + \ell_{a_k}(a_j) y_2)^2}}{\eta_N}\biggr)\biggr] \ge \frac{1}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $0 \le \tau \le 1$ and $\tau(u) = 1$ for $u \ge 1$, the expectation is bounded below by $1 - \sum_{j \ne k} p_j(y_1, y_2)$, where
+\[
+p_j(y_1, y_2) = \mathbb{P}\Bigl((W_j^{(1)} + \mu_j y_1)^2 + (W_j^{(2)} + \mu_j y_2)^2 < \eta_N^2\Bigr), \qquad \mu_j = \ell_{a_k}(a_j).
+\]
+Each $W_j^{(r)}$ ($r = 1, 2$) is independent and centered Gaussian with variance $v_j = K^{\mathrm{pin}, a_k}(a_j, a_j)$. Since $a_j, a_k \in [c, d]$, the explicit formula from Section 2.2 yields
+\[
+v_j \ge m_* |a_j - a_k| = \frac{m_* (d - c)}{N} |j - k|.
+\]
+For any independent $Z_1, Z_2 \sim \mathcal{N}(0, v_j)$, any shift $(s_1, s_2) \in \mathbb{R}^2$, and any $\eta > 0$, the ball $\{(z_1, z_2) : (z_1 + s_1)^2 + (z_2 + s_2)^2 < \eta^2\}$ has Lebesgue area $\pi \eta^2$, and the joint Gaussian density is bounded everywhere on $\mathbb{R}^2$ by $(2\pi v_j)^{-1}$ (independently of the shift $(s_1, s_2)$). Integrating the upper bound over the disc yields the shift-free planar small-ball estimate
+\[
+p_j(y_1, y_2) \le \frac{\pi \eta_N^2}{2 \pi v_j} = \frac{\eta_N^2}{2 v_j} \le \frac{N \eta_N^2}{2 m_* (d - c) |j - k|} = \frac{c_0^2}{2 m_* (d - c) \log(N + 2)} \cdot \frac{1}{|j - k|}.
+\]
+Since $c_0^2 / (2 m_* (d - c)) = 1/128$, summing over $j \in \{0, \dots, N - 1\} \setminus \{k\}$ gives at most twice the harmonic sum $\sum_{r=1}^{N-1} 1/r$:
+\[
+\sum_{j \ne k} p_j(y_1, y_2) \le \frac{1}{64 \log(N + 2)} \sum_{r=1}^{N-1} \frac{1}{r}.
+\]
+Comparing $1/r$ with $\int_{r-1}^r x^{-1}\, dx$ for $r \ge 2$ yields $\sum_{r=1}^{N-1} 1/r \le 1 + \log N \le 3 \log(N + 2)$ for all $N \ge 2$ (as $\log(N + 2) \ge \log 4 > 1$). Therefore $\sum_{j \ne k} p_j(y_1, y_2) \le 3/64 < 1/2$, and the survival expectation is at least $1 - 3/64 > 1/2$.
+\end{proof}
+
+\subsection{\texorpdfstring{$\Omega(\sqrt{N / \log(N + 2)})$ divergence and non-representability at $d = 2$}{Omega(sqrt(N / log(N + 2))) divergence and non-representability at d = 2}}
+
+\begin{proof}[{Proof of Theorem 1.5}]
+(1) As in Theorem 1.3(1), it suffices to assume $h \in D_0^2[0, 1]$ obeys $h(x) \ge \delta_0 > 0$ on $[c, d] \subset (0, 1)$ and produce, for any $K \in \mathbb{R}$, a probe $F \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le F \le 1$ and $\Lambda_h^{\mu^{(2)}}(F) > K$.
+
+Since $\tau(0) = 0$ and $\tau(1) = 1$, the mean value theorem gives $u_0 \in (0, 1)$ with $\tau'(u_0) = 1 > 0$. Setting $m_0 = 1/2$ and $q_0 = u_0 / \sqrt{2} > 0$, continuity of $(p_1, p_2) \mapsto \tau'(\sqrt{p_1^2 + p_2^2})$ at $(q_0, q_0)$ (where $\sqrt{q_0^2 + q_0^2} = u_0$) produces $r_0 > 0$ such that $q_0 + r_0 \le 1/\sqrt{2}$ and $\tau'(\sqrt{p_1^2 + p_2^2}) \ge m_0$ for all $(p_1, p_2) \in [q_0, q_0 + r_0]^2$.
+
+With $m_* = \min(c, 1 - d)$, $c_0 = \sqrt{m_* (d - c)} / 8$, $\eta_N = c_0 / \sqrt{N \log(N + 2)}$, and $S_N = \{a_0, \dots, a_{N-1}\}$ as in Lemma 4.1, observe that for $N \ge 2$, $\eta_N \le c_0$ (since $N \log(N + 2) \ge 2 \log 4 > 1$) and $m_*^2 \le a_k (1 - a_k) \le 1/4$ for each $0 \le k < N$. By the exact same $\delta \downarrow 0$ dominated convergence argument as in Theorem 1.2(2) (applied to the continuous nonnegative sample paths $R(\omega, \cdot)$ of the $2$-dimensional Bessel bridge, which satisfy $\mathbb{E}[\|[R]\|] \le (\mathbb{E}[\|[R]\|^2])^{1/2} = \sqrt{2/6} \le 1$), for every fixed $N \ge 2$,
+\[
+\lim_{\delta \downarrow 0} \Lambda_h^{\mu^{(2)}}(\Phi_{S_N, \eta_N, \delta}) = \sum_{k=0}^{N-1} h(a_k) J_k(N) + \mathbb{E}_2\biggl[\biggl(\prod_{k=0}^{N-1} \tau\Bigl(\frac{R_{a_k}}{\eta_N}\Bigr)\biggr) \langle [h''], [R]\rangle\biggr],
+\]
+where
+\[
+J_k(N) = \frac{1}{\eta_N} \mathbb{E}_2\biggl[\tau'\Bigl(\frac{R_{a_k}}{\eta_N}\Bigr) \prod_{j \ne k} \tau\Bigl(\frac{R_{a_j}}{\eta_N}\Bigr)\biggr].
+\]
+By independence of the two bridge coordinates $(\beta^{(1)}, \beta^{(2)})$ and independence of $\beta_{a_k}^{(r)} \sim \mathcal{N}(0, v)$ ($v = a_k(1 - a_k)$) from $(\beta_{a_j}^{(r), \mathrm{pin}, a_k})_{j \ne k}$ in each coordinate, Tonelli's theorem and Lemma 4.1 give
+\[
+J_k(N) \ge \frac{1}{2 \eta_N} \iint_{[\eta_N q_0,\, \eta_N (q_0 + r_0)]^2} \tau'\biggl(\frac{\sqrt{y_1^2 + y_2^2}}{\eta_N}\biggr) \frac{e^{-(y_1^2 + y_2^2)/(2 v)}}{2 \pi v}\, dy_1\, dy_2.
+\]
+For $(y_1, y_2) \in [\eta_N q_0, \eta_N (q_0 + r_0)]^2$, writing $p_r = y_r / \eta_N \in [q_0, q_0 + r_0]$ yields $\tau'(\sqrt{p_1^2 + p_2^2}) \ge m_0$ and $y_1^2 + y_2^2 \le 2 \eta_N^2 (q_0 + r_0)^2 \le \eta_N^2 \le c_0^2$, while $m_*^2 \le v \le 1/4$ (hence $(2\pi v)^{-1} \ge 2/\pi$ and $e^{-(y_1^2 + y_2^2)/(2 v)} \ge e^{-c_0^2 / (2 m_*^2)}$). Since the square has area $(\eta_N r_0)^2$, one factor of $\eta_N$ cancels $\eta_N^{-1}$ and leaves
+\[
+J_k(N) \ge \frac{1}{2 \eta_N} \cdot m_0 \cdot \frac{2}{\pi} e^{-c_0^2 / (2 m_*^2)} \cdot \eta_N^2 r_0^2 = c_{\mathrm{site}}\, \eta_N, \qquad c_{\mathrm{site}} = \frac{m_0 r_0^2}{\pi} e^{-c_0^2 / (2 m_*^2)} > 0.
+\]
+Summing over all $N$ sites with $h(a_k) \ge \delta_0$ and bounding the second term in absolute value by $\|[h'']\| \mathbb{E}_2[\|[R]\|] \le \|[h'']\|$ produces the planar divergence lower bound
+\[
+\lim_{\delta \downarrow 0} \Lambda_h^{\mu^{(2)}}(\Phi_{S_N, \eta_N, \delta}) \ge \delta_0 c_{\mathrm{site}} N \eta_N - \|[h'']\| = \delta_0 c_{\mathrm{site}} c_0 \sqrt{\frac{N}{\log(N + 2)}} - \|[h'']\|.
+\]
+Because $\log(x + 2) \le 4 x^{1/2}$ for $x \ge 2$ (as $u^{-1/2} \log u$ is bounded), $\sqrt{N / \log(N + 2)} \ge \frac{1}{2} N^{1/4} \to +\infty$ as $N \to \infty$. Choosing $N \ge 2$ large enough that the right-hand side exceeds $K + 1$ and then choosing $\delta > 0$ small enough yields $\Phi_{S_N, \eta_N, \delta} \in \mathcal{F}C_b^\infty(\mathcal{X})$ with $0 \le \Phi_{S_N, \eta_N, \delta} \le 1$ and $\Lambda_h^{\mu^{(2)}}(\Phi_{S_N, \eta_N, \delta}) > K$.
+
+(2) and (3) follow from (1) by the exact same Hahn--Jordan and vector-integral variation arguments as in Theorem~1.3(2)--(4).
+\end{proof}
+
+\section{\texorpdfstring{Exact $L^2$ and $C_0$ Supports and Interior-Zero Concentration of $\|\sigma^{(a)}\|$ and $\|\nu\|$}{Exact L2 and C0 Supports and Interior-Zero Concentration of sigma(a) and nu}}
+
+In this section we prove Theorem 1.7, resolving the first open problem in Remark 5.28 of Grothaus and Renner \cite{GR26} in both the $L^2(0, 1)$ topology and the uniform topology on $C_0[0, 1]$.
+
+\subsection{\texorpdfstring{The Dirichlet space $H_0^1(0, 1)$ and explicit kernel construction of $\sigma^{(a)}$ and $\nu$}{The Dirichlet space H01(0, 1) and explicit kernel construction of sigma(a) and nu}}
+
+Define $H_0^1(0, 1)$ concretely as the space of weak-derivative classes $v \in \mathcal{X}$ satisfying $\int_0^1 v(y)\, dy = 0$, endowed with the Hilbert-space structure inherited directly from $\mathcal{X}$ (so $\|v\|_{H_0^1} = \|v\|_{\mathcal{X}}$) and the continuous linear evaluation and embedding operators
+\[
+(\mathcal{I} v)(x) = \int_0^x v(y)\, dy \quad (x \in \mathbb{R}), \qquad j_1(v) = [\mathcal{I} v] \in \mathcal{X}.
+\]
+Let us check the standard properties of $(H_0^1(0, 1), j_1)$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+\item For every $v \in H_0^1(0, 1)$, $\mathcal{I} v$ is $1/2$-H\"older continuous on $[0, 1]$ with $|\mathcal{I} v(x) - \mathcal{I} v(x')| \le \|v\|_{H_0^1} |x - x'|^{1/2}$, vanishes at $0$ and $1$ (by $\int_0^1 v = 0$), and satisfies the sharp point-evaluation reproducing identity
+\[
+(\mathcal{I} v)(a) = \langle k_a, v\rangle_{H_0^1}, \qquad k_a = [\mathbf{1}_{(0, a)} - a] \in H_0^1(0, 1), \qquad \|k_a\|_{H_0^1} = \sqrt{a (1 - a)}
+\]
+for every $a \in [0, 1]$. Indeed, $\int_0^1 (\mathbf{1}_{(0, a)}(y) - a)\, dy = 0$, $\langle k_a, v\rangle = \int_0^a v - a \int_0^1 v = \mathcal{I} v(a)$, and $\int_0^1 (\mathbf{1}_{(0, a)}(y) - a)^2\, dy = a (1 - a)^2 + (1 - a) a^2 = a (1 - a)$. Hence the point-evaluation functional $\mathrm{ev}_a : v \mapsto (\mathcal{I} v)(a)$ lies in $(H_0^1(0, 1))'$ with exact operator norm $\|\mathrm{ev}_a\|_{(H_0^1)'} = \sqrt{a (1 - a)}$ (attained at $v = k_a / \sqrt{a (1 - a)}$ for $a \in (0, 1)$), and $\|j_1(v)\|_{\mathcal{X}} \le (1/\sqrt{6}) \|v\|_{H_0^1} \le \|v\|_{H_0^1}$.
+\item If $j_1(v) = 0$, continuity of $\mathcal{I} v$ forces $\mathcal{I} v(x) = 0$ for all $x \in [0, 1]$, hence $\int_a^b v = 0$ for all $0 \le a \le b \le 1$, hence $v = 0$ in $\mathcal{X}$; thus $j_1$ is injective.
+\item For every $h \in D_0^2[0, 1]$, setting $u = [h']$ gives $\int_0^1 h'(y)\, dy = h(1) - h(0) = 0$, so $u \in H_0^1(0, 1)$, $(\mathcal{I} u)(x) = h(x)$ for all $x \in [0, 1]$, and $j_1(u) = [h]$. Because $C_c^\infty(0, 1) \subset D_0^2[0, 1]$ is dense in $\mathcal{X}$ (by smooth $L^2$ approximation and smooth cutoff inside $(0, 1)$), $j_1$ has dense range in $\mathcal{X}$.
+\end{enumerate}
+
+For each $a \in (0, 1)$, let $\pi_a = \mathbb{P}_0 \circ ([\beta^{\mathrm{pin}, a}])^{-1}$ be the Borel probability law on $\mathcal{X}$ of the Brownian bridge pinned to $0$ at $a$ (set $\pi_a = \delta_0$ for $a \notin (0, 1)$). The map $(a, B) \mapsto \pi_a(B)$ is a Markov probability kernel from $((0, 1), \mathcal{B}(0, 1))$ to $(\mathcal{X}, \mathcal{B}(\mathcal{X}))$ since $(a, \omega) \mapsto [\beta^{\mathrm{pin}, a}(\omega)]$ is jointly measurable. Define the normalized evaluation functionals $e_a = (a(1 - a))^{-1/2} \mathrm{ev}_a \in (H_0^1(0, 1))'$ (with exact dual norm $\|e_a\|_{(H_0^1)'} = 1$ for every $a \in (0, 1)$) and the countably additive $(H_0^1(0, 1))'$-valued Borel vector measures
+\[
+\sigma^{(a)}(B) = -\frac{1}{\sqrt{2\pi}}\, \pi_a(B)\, e_a = -\frac{\pi_a(B)}{\sqrt{2\pi a (1 - a)}}\, \mathrm{ev}_a \qquad (a \in (0, 1)),
+\]
+\[
+\nu(B) = -\frac{1}{\sqrt{2\pi}} \int_0^1 \pi_a(B)\, e_a\, da = -\int_0^1 \frac{\pi_a(B)}{\sqrt{2\pi a (1 - a)}}\, \mathrm{ev}_a\, da \qquad (B \in \mathcal{B}(\mathcal{X})),
+\]
+where the right-hand side is defined by the continuous linear functional
+\[
+\nu(B)(v) = -\int_0^1 \frac{(\mathcal{I} v)(a)}{\sqrt{2\pi a (1 - a)}}\, \pi_a(B)\, da \qquad (v \in H_0^1(0, 1)),
+\]
+representing (up to the global minus sign in Equations (19)--(20) of \cite{GR26}, which preserves $\|\sigma^{(a)}\|$ and $\|\nu\|$) the boundary vector measures of Theorem 5.20 of \cite{GR26}.
+Indeed, for every $B \in \mathcal{B}(\mathcal{X})$ and $v \in H_0^1(0, 1)$, $|(\mathcal{I} v)(a)| \le \sqrt{a (1 - a)} \|v\|_{H_0^1}$, so
+\[
+\bigl|\nu(B)(v)\bigr| \le \|v\|_{H_0^1} \int_0^1 \frac{\pi_a(B)}{\sqrt{2\pi}}\, da = \|v\|_{H_0^1}\, \bar{\pi}(B), \qquad \bar{\pi}(B) = \frac{1}{\sqrt{2\pi}} \int_0^1 \pi_a(B)\, da.
+\]
+Thus $\|\nu(B)\|_{(H_0^1)'} \le \bar{\pi}(B)$ for every Borel set $B$. Since $\bar{\pi}$ is a finite positive Borel measure on $\mathcal{X}$ with total mass $\bar{\pi}(\mathcal{X}) = (2\pi)^{-1/2}$, countable additivity of $\bar{\pi}$ immediately implies norm-countable additivity of $\nu$, majorization of the total variation $\|\nu\| \le \bar{\pi}$ on $\mathcal{B}(\mathcal{X})$, and hence $\|\nu\|(\mathcal{X}) \le (2\pi)^{-1/2}$. For $\sigma^{(a)}$, since $\|e_a\|_{(H_0^1)'} = 1$, we have exact equality $\|\sigma^{(a)}\| = (2\pi)^{-1/2} \pi_a$ on $\mathcal{B}(\mathcal{X})$ and $\|\sigma^{(a)}\|(\mathcal{X}) = (2\pi)^{-1/2}$.
+
+\subsection{\texorpdfstring{Integration by parts for $\rho^a \mu^\beta$ and $\rho \mu^\beta$, and uniqueness}{Integration by parts for rho-a mu-beta and rho mu-beta, and uniqueness}}
+
+\begin{lemma}[{Integration by parts for $\rho^a \mu^\beta$ and $\rho \mu^\beta$}]
+For every $h \in D_0^2[0, 1]$ with $j_1(u) = [h]$ and every $F \in C_b^1(\mathcal{X})$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item For every $a \in (0, 1)$,
+\[
+\int_{\mathcal{X}} \bigl(DF(z)([h]) + F(z) \langle [h''], z\rangle\bigr) \rho^a(z)\, d\mu^\beta(z) = -\frac{h(a)}{\sqrt{2\pi a (1 - a)}} \int_{\mathcal{X}} F(z)\, d\pi_a(z) = \biggl(\int_{\mathcal{X}} F\, d\sigma^{(a)}\biggr)(u).
+\]
+\item Integrating over $a \in (0, 1)$,
+\begin{align*}
+\int_{\mathcal{X}} \bigl(DF(z)([h]) + F(z) \langle [h''], z\rangle\bigr) \rho(z)\, d\mu^\beta(z)
+&= -\int_0^1 \frac{h(a)}{\sqrt{2\pi a (1 - a)}} \biggl(\int_{\mathcal{X}} F(z)\, d\pi_a(z)\biggr)\, da \\
+&= \biggl(\int_{\mathcal{X}} F\, d\nu\biggr)(u).
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First note that if two functions $f_1, f_2 \in C_0[0, 1]$ have $[f_1] = [f_2]$, they agree everywhere on $[0, 1]$; thus $\rho^a([\beta(\omega, \cdot)]) = \mathbf{1}_{[0, \infty)}(\beta_a(\omega))$ and $\rho([\beta(\omega, \cdot)]) = \int_0^1 \mathbf{1}_{[0, \infty)}(\beta_a(\omega))\, da$ for every $\omega \in \Omega_0$.
+
+For (1), approximate $\mathbf{1}_{[0, \infty)}$ smoothly by $\tau_\eta(y) = \tau(y/\eta)$ ($\eta > 0$) and evaluation at $a$ by $\langle [m_{a, \delta}], z\rangle$ ($\delta > 0$). Put $\Theta_{\eta, \delta}(z) = \tau(\langle [m_{a, \delta}], z\rangle / \eta) \in C_b^1(\mathcal{X})$. Applying the unreflected Cameron--Martin formula $\Lambda_h^{\mu^\beta}(F \cdot \Theta_{\eta, \delta}) = 0$ (from the proof of Theorem 1.3(4)) and the product rule gives
+\[
+\int_{\mathcal{X}} \bigl(DF(z)([h]) + F(z) \langle [h''], z\rangle\bigr) \Theta_{\eta, \delta}(z)\, d\mu^\beta(z) = -\frac{\langle [m_{a, \delta}], [h]\rangle}{\eta} \int_{\mathcal{X}} F(z)\, \tau'\Bigl(\frac{\langle [m_{a, \delta}], z\rangle}{\eta}\Bigr)\, d\mu^\beta(z).
+\]
+Letting $\delta \downarrow 0$ first (by dominated convergence, as $\langle [m_{a, \delta}], [\beta]\rangle \to \beta_a$ and $\langle [m_{a, \delta}], [h]\rangle \to h(a)$), obtaining
+\[
+\mathbb{E}\Bigl[\bigl(DF([\beta])([h]) + F([\beta]) \langle [h''], [\beta]\rangle\bigr) \tau\Bigl(\frac{\beta_a}{\eta}\Bigr)\Bigr] = -\frac{h(a)}{\eta} \mathbb{E}\Bigl[F([\beta])\, \tau'\Bigl(\frac{\beta_a}{\eta}\Bigr)\Bigr].
+\]
+Now let $\eta \downarrow 0$. On the left, $\tau(\beta_a / \eta) \to \mathbf{1}_{(0, \infty)}(\beta_a)$ everywhere (since $\tau(0) = 0$) and $\mathbf{1}_{(0, \infty)}(\beta_a) = \mathbf{1}_{[0, \infty)}(\beta_a)$ holds $\mathbb{P}_0$-almost surely (since $\mathbb{P}_0(\beta_a = 0) = 0$), so dominated convergence yields the left-hand side of (1). On the right, writing $[\beta] = [\beta^{\mathrm{pin}, a}] + \beta_a [\ell_a]$, independence of $\beta_a \sim \mathcal{N}(0, a(1 - a))$ and $[\beta^{\mathrm{pin}, a}] \sim \pi_a$ together with substitution $y = \eta s$ yields
+\[
+-\frac{h(a)}{\eta} \mathbb{E}\Bigl[F([\beta])\, \tau'\Bigl(\frac{\beta_a}{\eta}\Bigr)\Bigr] = -h(a) \int_{\mathbb{R}} \tau'(s)\, \frac{e^{-\eta^2 s^2 / (2 a (1 - a))}}{\sqrt{2\pi a (1 - a)}} \biggl(\int_{\mathcal{X}} F(z + \eta s [\ell_a])\, d\pi_a(z)\biggr)\, ds.
+\]
+Since $F$ is continuous and bounded and $\tau'$ is supported on $[0, 1]$ with $\int_{\mathbb{R}} \tau'(s)\, ds = 1$, dominated convergence as $\eta \downarrow 0$ yields $-(2\pi a(1 - a))^{-1/2} h(a) \int_{\mathcal{X}} F\, d\pi_a$. Because $h(a) = (\mathcal{I} u)(a) = \mathrm{ev}_a(u)$, simple-function approximation identifies this with $(\int_{\mathcal{X}} F\, d\sigma^{(a)})(u)$.
+
+For (2), multiplying the integrand by $\rho([\beta]) = \int_0^1 \mathbf{1}_{[0, \infty)}(\beta_a)\, da$ and applying Fubini's theorem (with product-integrable majorant $M_1 \|[h]\| + M_0 \|[h'']\| \|[\beta]\|$) integrates (1) over $a \in (0, 1)$ and equals $(\int_{\mathcal{X}} F\, d\nu)(u)$ (as $|h(a)|/\sqrt{a(1 - a)} \le \|u\|_{H_0^1}$ is integrable on $(0, 1)$).
+\end{proof}
+
+\begin{lemma}[{Uniqueness of representing $(H_0^1(0, 1))'$-valued BV vector measures}]
+If $V_1, V_2 : \mathcal{B}(\mathcal{X}) \to (H_0^1(0, 1))'$ are Borel vector measures of bounded variation satisfying $(\int_{\mathcal{X}} F\, dV_1)(u) = (\int_{\mathcal{X}} F\, dV_2)(u)$ whenever $h \in D_0^2[0, 1]$, $j_1(u) = [h]$, and $F \in \mathcal{F}C_b^1(\mathcal{X})$, then $V_1 = V_2$.
+\end{lemma}
+
+\begin{proof}
+First fix $h \in D_0^2[0, 1]$ with $j_1(u) = [h]$, and define two finite signed measures $\lambda_q(B) = V_q(B)(u)$ ($q = 1, 2$), decomposed as finite positive measures via Hahn--Jordan. For every finite tuple $\ell_1, \dots, \ell_k \in \mathcal{X}$, equality on smooth cylinder functionals $g(\langle \ell_1, z\rangle, \dots, \langle \ell_k, z\rangle)$ shows that $\lambda_1$ and $\lambda_2$ agree on the $\pi$-system of open cylinder half-space intersections $\bigcap_{i=1}^k \{z : \langle \ell_i, z\rangle \in (a_i, b_i)\}$ (by monotone approximation of $\mathbf{1}_{(a_i, b_i)}$ with smooth transition functions). Taking a countable dense sequence $(\ell_n)_{n \in \mathbb{N}}$ in the separable Hilbert space $\mathcal{X}$ with $\|\ell_n\| = 1$, every open ball $B_{\mathcal{X}}(z_0, r) = \bigcup_{m=1}^\infty \bigcap_{n=0}^\infty \{z : |\langle \ell_n, z - z_0\rangle| \le r - 1/m\}$ lies in the $\sigma$-algebra generated by this $\pi$-system, and since $\mathcal{X}$ is separable every open set is a countable union of open balls. By Dynkin's $\pi$-$\lambda$ theorem, $V_1(B)(u) = V_2(B)(u)$ for every $B \in \mathcal{B}(\mathcal{X})$ and every $u = [h']$ with $h \in D_0^2[0, 1]$. Finally, $\{[h'] : h \in C_c^\infty(0, 1)\}$ is dense in $H_0^1(0, 1) = \{v \in \mathcal{X} : \int_0^1 v = 0\}$: given $v$ with $\int_0^1 v = 0$, pick $\varphi_n \in C_c^\infty(0, 1)$ with $\|[\varphi_n] - v\| \to 0$, fix $\chi_0 \in C_c^\infty(0, 1)$ with $\int_0^1 \chi_0 = 1$, and set $\psi_n = \varphi_n - (\int_0^1 \varphi_n) \chi_0 \in C_c^\infty(0, 1)$; then $h_n(x) = \int_0^x \psi_n(y)\, dy \in C_c^\infty(0, 1) \subset D_0^2[0, 1]$ satisfies $[h_n'] = [\psi_n] \to v$ in $H_0^1(0, 1)$. Continuity of $V_1(B), V_2(B) \in (H_0^1(0, 1))'$ therefore yields $V_1(B) = V_2(B)$ for all $B \in \mathcal{B}(\mathcal{X})$.
+\end{proof}
+
+\subsection{\texorpdfstring{Exact $L^2$ and $(C_0[0, 1], \|\cdot\|_\infty)$ supports and interior-zero concentration}{Exact L2 and (C0[0, 1], sup-norm) supports and interior-zero concentration}}
+
+\begin{proof}[{Proof of Theorem 1.7}]
+Existence, uniqueness, $\|\sigma^{(a)}\|(\mathcal{X}) = (2\pi)^{-1/2}$, and $\|\nu\|(\mathcal{X}) \le (2\pi)^{-1/2}$ are established by Section 5.1 and Lemmas~5.1--5.2. It remains to prove the support and concentration assertions.
+
+\emph{Step 1: Uniform-norm and $L^2$ supports of $\|\sigma^{(a)}\|$.} Fix $a \in (0, 1)$ and recall $\|\sigma^{(a)}\| = (2\pi)^{-1/2} \pi_a$. Let $f \in C_0[0, 1]$.
+\begin{itemize}[leftmargin=2em]
+\item If $f(a) \ne 0$, put $r = |f(a)|/2 > 0$. Every realization $g = \beta^{\mathrm{pin}, a}(\omega)$ lies in $C_0[0, 1]$ with $g(a) = 0$, so $\sup_{[0, 1]} |g - f| \ge |f(a)| > r$. Since continuous representatives in $C_0[0, 1]$ are unique, $[\beta^{\mathrm{pin}, a}(\omega)] \notin U_\infty(f, r)$ for all $\omega \in \Omega_0$, hence $\pi_a(U_\infty(f, r)) = 0$ and $\|\sigma^{(a)}\|(U_\infty(f, r)) = 0$. (Borel measurability of $U_\infty(f, r) \cap \mathcal{C}$ follows from Step 3 below, and indeed the preimage under $\omega \mapsto [\beta^{\mathrm{pin}, a}(\omega)]$ is empty.)
+\item Conversely, suppose $f(a) = 0$ and let $r > 0$. By Lemma 3.1, $\mathbb{P}_0(\sup_{[0, 1]} |\beta - f| < r/2) > 0$. On that event, since $f(a) = 0$ and $0 \le \ell_a(x) \le 1$, we have $|\beta_a| = |\beta_a - f(a)| < r/2$ and
+\[
+|\beta_x^{\mathrm{pin}, a} - f(x)| \le |\beta_x - f(x)| + \ell_a(x) |\beta_a| < \frac{r}{2} + \frac{r}{2} = r \qquad (x \in [0, 1]),
+\]
+so $[\beta^{\mathrm{pin}, a}(\omega)] \in U_\infty(f, r)$ and therefore $\|\sigma^{(a)}\|(U_\infty(f, r)) = (2\pi)^{-1/2} \pi_a(U_\infty(f, r)) > 0$.
+\end{itemize}
+
+For the $L^2$ support of $\|\sigma^{(a)}\|$, let $z_0 \in \mathcal{X}$ and $r > 0$. Choose $\varphi \in C_c^\infty(0, 1)$ with $\|[\varphi] - z_0\| < r/3$. Modify $\varphi$ in a tiny neighborhood $(a - \delta, a + \delta) \subset (0, 1)$ by setting $f(x) = \varphi(x) (1 - \theta_\delta(x))$, where $\theta_\delta \in C_c^\infty(a - \delta, a + \delta)$ satisfies $0 \le \theta_\delta \le 1$ and $\theta_\delta(a) = 1$. Then $f \in C_0[0, 1]$, $f(a) = 0$, and $\|[f] - [\varphi]\| \le \sqrt{2 \delta}\, \|\varphi\|_{L^\infty} < r/3$ for small $\delta > 0$. Since $U_\infty(f, r/3) \subseteq B_{\mathcal{X}}(f, r/3) \subseteq B_{\mathcal{X}}(z_0, r)$, we get $\|\sigma^{(a)}\|(B_{\mathcal{X}}(z_0, r)) \ge \|\sigma^{(a)}\|(U_\infty(f, r/3)) > 0$.
+
+\emph{Step 2: Exact uniform-norm and $L^2$ supports of $\|\nu\|$.} A crucial subtlety for $\nu$ is vector cancellation: $\nu(B) = -(2\pi)^{-1/2} \int_0^1 \pi_a(B) e_a\, da$ averages directions $e_a \in (H_0^1(0, 1))'$ over all $a \in (0, 1)$, so we must bound $\|\nu\|(B)$ from \emph{below} (not merely $\bar{\pi}(B)$). Taking the quadratic direction $h_0(x) = x (1 - x) \in D_0^2[0, 1]$, with $u_0 = [1 - 2 x] \in H_0^1(0, 1)$, $\|u_0\|_{H_0^1} = 1/\sqrt{3} > 0$, and $(\mathcal{I} u_0)(a) = a (1 - a) > 0$ for \emph{every} $a \in (0, 1)$---every Borel set $B \in \mathcal{B}(\mathcal{X})$ satisfies
+\[
+\|\nu\|(B) \ge \|\nu(B)\|_{(H_0^1)'} \ge \frac{|\nu(B)(u_0)|}{\|u_0\|_{H_0^1}} = \sqrt{\frac{3}{2\pi}} \int_0^1 \sqrt{a (1 - a)}\, \pi_a(B)\, da.
+\]
+Because $\sqrt{a (1 - a)} > 0$ for every $a \in (0, 1)$, this single test vector $u_0$ rules out \emph{all} cancellation across $a \in (0, 1)$: for every Borel set $B$, $\|\nu\|(B) > 0$ as soon as $\pi_a(B) > 0$ on a set of $a \in (0, 1)$ of positive Lebesgue measure (while conversely $\|\nu\|(B) \le \bar{\pi}(B) = (2\pi)^{-1/2} \int_0^1 \pi_a(B)\, da$, so in fact $\|\nu\|$ and $\int_0^1 \pi_a\, da$ are mutually absolutely continuous on $\mathcal{B}(\mathcal{X})$).
+
+Now let $f \in C_0[0, 1]$ and $r > 0$. Even though $f$ need not vanish anywhere in $(0, 1)$ (for instance $f(x) = x(1 - x) > 0$ on $(0, 1)$), it vanishes at the endpoint $x = 0$: by continuity of $f$ at $0$ with $f(0) = 0$, there exists $\delta \in (0, 1/2)$ such that $|f(a)| < r/4$ for all $a \in (0, \delta)$. By Lemma 3.1, the event $E = \{\omega \in \Omega_0 : \sup_{x \in [0, 1]} |\beta_x(\omega) - f(x)| < r/4\}$ satisfies $\mathbb{P}_0(E) > 0$. For \emph{every} $a \in (0, \delta)$ and every $\omega \in E$, we have $|\beta_a(\omega)| \le |\beta_a(\omega) - f(a)| + |f(a)| < r/2$, and since $0 \le \ell_a(x) \le 1$,
+\[
+|\beta_x^{\mathrm{pin}, a}(\omega) - f(x)| = |\beta_x(\omega) - f(x) - \ell_a(x) \beta_a(\omega)| \le |\beta_x(\omega) - f(x)| + |\beta_a(\omega)| < \frac{3 r}{4} < r \qquad (x \in [0, 1]).
+\]
+Intersecting with the $\sigma$-compact Borel carrier of Step 3 yields a Borel subset $B_{f, r} \subseteq U_\infty(f, r)$ such that $\pi_a(B_{f, r}) \ge \mathbb{P}_0(E) > 0$ for every $a \in (0, \delta)$. By monotonicity of $\|\nu\|$ and the lower bound above,
+\[
+\|\nu\|(U_\infty(f, r)) \ge \|\nu\|(B_{f, r}) \ge \sqrt{\frac{3}{2\pi}}\, \mathbb{P}_0(E) \int_0^\delta \sqrt{a (1 - a)}\, da > 0.
+\]
+Therefore $\mathrm{supp}_{C_0}(\|\nu\|) = C_0[0, 1]$. For the $L^2$ support, given any $z_0 \in \mathcal{X}$ and $r > 0$, choose $f \in C_c^\infty(0, 1) \subset C_0[0, 1]$ with $\|[f] - z_0\| < r/2$; since $U_\infty(f, r/2) \subseteq B_{\mathcal{X}}(z_0, r)$, we have $\|\nu\|(B_{\mathcal{X}}(z_0, r)) \ge \|\nu\|(U_\infty(f, r/2)) > 0$, so $\mathrm{supp}_{L^2}(\|\nu\|) = L^2(0, 1)$.
+
+\emph{Step 3: Borel measurability and full $\|\nu\|$-concentration on the interior-zero set $\mathcal{Z}_0$.} For each $K \in \mathbb{N}$, define the compact product box in $\Omega_0 = \mathbb{R}^{\mathbb{N}}$ (under the product topology, by Tychonoff's theorem)
+\[
+\mathcal{B}_K = \prod_{i=0}^\infty [-b_K(i), b_K(i)], \qquad b_K(i) = \begin{cases} K, & \lfloor \log_2(i + 1)\rfloor < K, \\ 2 \sqrt{(\lfloor \log_2(i + 1)\rfloor + 1) \log 2}, & \lfloor \log_2(i + 1)\rfloor \ge K. \end{cases}
+\]
+Every $\mathcal{B}_K$ is contained in $\mathcal{G}$ (with uniform Schauder tail bound independent of $\omega \in \mathcal{B}_K$), and $\mathcal{G} \subseteq \bigcup_{K=0}^\infty \mathcal{B}_K$. Therefore the map $(a, \omega) \mapsto \beta^{\mathrm{pin}, a}(\omega) \in (C_0[0, 1], \|\cdot\|_\infty)$ (and hence into $\mathcal{X}$) is jointly continuous on $[1/(m + 3), 1 - 1/(m + 3)] \times \mathcal{B}_K$ for every $m, K \in \mathbb{N}$. Consequently, the countable union of continuous images of compact sets
+\[
+Z = \bigcup_{m=0}^\infty \bigcup_{K=0}^\infty \Bigl\{[\beta^{\mathrm{pin}, a}(\omega)] : a \in \Bigl[\frac{1}{m + 3}, 1 - \frac{1}{m + 3}\Bigr],\, \omega \in \mathcal{B}_K\Bigr\}
+\]
+is a $\sigma$-compact (hence Borel measurable) subset of $\mathcal{X}$. Every element $z = [\beta^{\mathrm{pin}, a}(\omega)] \in Z$ has continuous representative $g = \beta^{\mathrm{pin}, a}(\omega) \in C_0[0, 1]$ satisfying $g(a) = 0$ with $a \in (0, 1)$, so $Z \subseteq \mathcal{Z}_0$. Conversely, for every $a \in (0, 1)$, choose $m$ with $a \in [1/(m + 3), 1 - 1/(m + 3)]$; then $\mathcal{G} \subseteq \bigcup_{K=0}^\infty \{\omega : [\beta^{\mathrm{pin}, a}(\omega)] \in Z\}$, so $\pi_a(\mathcal{X} \setminus Z) \le \mathbb{P}_0(\Omega_0 \setminus \mathcal{G}) = 0$. Using the majorization $\|\nu\| \le \bar{\pi}$, we conclude
+\[
+\|\nu\|(\mathcal{X} \setminus Z) \le \frac{1}{\sqrt{2\pi}} \int_0^1 \pi_a(\mathcal{X} \setminus Z)\, da = 0,
+\]
+and since $\mathcal{X} \setminus \mathcal{Z}_0 \subseteq \mathcal{X} \setminus Z$, completeness of null-set monotonicity gives $\|\nu\|(\mathcal{X} \setminus \mathcal{Z}_0) = 0$. (The same compact sets $\mathcal{B}_K$ produce the $\sigma$-compact Borel subset $\mathrm{tube}(f, r) \subseteq U_\infty(f, r)$ carrying positive $\pi_a$-measure in Steps~1--2, avoiding any non-Borel measurability gap when passing between $\mathcal{B}(\mathcal{X})$ and $U_\infty(f, r)$.) This completes the proof of Theorem 1.7.
+\end{proof}
+
+\section{\texorpdfstring{Refutation of $\rho \in \mathrm{BV}(L^2(0, 1), L^2(0, 1))$ and Sharp Sobolev Threshold $s = 1/2$}{Refutation of rho in BV(L2(0, 1), L2(0, 1)) and Sharp Sobolev Threshold s = 1/2}}
+
+We now prove Theorem 1.8, resolving the second open problem in Remark 5.28 of Grothaus and Renner \cite{GR26} and pinning down the exact fractional Dirichlet--Sobolev $\mathrm{BV}$ threshold $s = 1/2$.
+
+\subsection{\texorpdfstring{Divergence formula on test vector fields and endpoint refutation for $\rho$}{Divergence formula on test vector fields and endpoint refutation for rho}}
+
+Summing Lemma 5.1 over the rank-$m$ expansion $G(z) = \sum_{i=1}^m F_i(z) [l_i]$ of any test vector field $G \in \mathcal{V}$ (with $F_i \in \mathcal{F}C_b^1(\mathcal{X})$ and $l_i \in D_0^2[0, 1]$) gives, for all $a \in (0, 1)$,
+\[
+\int_{\mathcal{X}} (D^* G)(z) \rho^a(z)\, d\mu^\beta(z) = \frac{1}{\sqrt{2\pi a (1 - a)}} \int_{\mathcal{X}} G_a(z)\, d\pi_a(z),
+\]
+\[
+\int_{\mathcal{X}} (D^* G)(z) \rho(z)\, d\mu^\beta(z) = \int_0^1 \frac{1}{\sqrt{2\pi a (1 - a)}} \biggl(\int_{\mathcal{X}} G_a(z)\, d\pi_a(z)\biggr)\, da.
+\]
+
+\begin{proof}[{Proof of Theorem 1.8(1) ($\rho \notin \mathrm{BV}(L^2(0, 1), L^2(0, 1))$)}]
+Suppose for contradiction that there exists $M \in \mathbb{R}$ such that $\int_{\mathcal{X}} (D^* G) \rho\, d\mu^\beta \le M$ for all $G \in \mathcal{V}$ with $\sup_z \|G(z)\| \le 1$. Set
+\[
+K = \sqrt{2\pi}\, (\max(M, 0) + 1) > 0, \qquad T = \max\bigl(8,\, (2 K + 8)^2\bigr) \ge 8, \qquad \varepsilon = e^{-T}.
+\]
+Since $e^8 \ge 1 + 8 + 8^2/2 = 41 > 32$ by the nonnegative Taylor lower bound, we have $0 < \varepsilon \le 1/32$. Construct a smooth plateau cutoff $\chi_\varepsilon \in C_c^\infty(0, 1)$ by
+\[
+\chi_\varepsilon(x) = \tau\Bigl(\frac{x - \varepsilon}{\varepsilon}\Bigr) \tau\Bigl(\frac{1/2 - \varepsilon - x}{\varepsilon}\Bigr),
+\]
+which satisfies $0 \le \chi_\varepsilon(x) \le 1$ everywhere, $\chi_\varepsilon(x) = 1$ for $x \in [2 \varepsilon, 1/2 - 2 \varepsilon]$, and $\chi_\varepsilon(x) = 0$ whenever $x \le \varepsilon$ or $x \ge 1/2 - \varepsilon$. Define the singular endpoint-concentrated test direction
+\[
+r_T(x) = \chi_\varepsilon(x) x^{-1/2}, \qquad l_T(x) = T^{-1/2} r_T(x).
+\]
+Because $r_T$ vanishes identically on $(-\infty, \varepsilon]$ and on $[1/2 - \varepsilon, \infty)$ while $x \mapsto x^{-1/2}$ is $C^\infty$ on $(\varepsilon/2, 1/2 - \varepsilon/2)$, we have $r_T, l_T \in C_c^\infty(0, 1) \subset D_0^2[0, 1]$. Its $L^2(0, 1)$ norm satisfies
+\[
+\|[r_T]\|^2 = \int_0^1 \chi_\varepsilon(x)^2 x^{-1}\, dx \le \int_\varepsilon^1 x^{-1}\, dx = \log(1 / \varepsilon) = T,
+\]
+so $\|[l_T]\| = T^{-1/2} \|[r_T]\| \le 1$. Therefore the rank-$1$ constant test vector field $G_T(z) = [l_T] \in \mathcal{V}$ satisfies $\|G_T(z)\| \le 1$ for all $z \in \mathcal{X}$, and the divergence identity (since $\pi_a$ is a probability measure) gives
+\[
+M \ge \int_{\mathcal{X}} (D^* G_T)(z) \rho(z)\, d\mu^\beta(z) = \frac{1}{\sqrt{2\pi T}} \int_0^1 \frac{r_T(a)}{\sqrt{a (1 - a)}}\, da.
+\]
+Since $r_T \ge 0$ on $(0, 1)$, and on $(2 \varepsilon, 1/4] \subset [2 \varepsilon, 1/2 - 2 \varepsilon]$ (using $2 \varepsilon \le 1/16 < 1/4 < 7/16 \le 1/2 - 2 \varepsilon$) we have $\chi_\varepsilon(a) = 1$ and $(a (1 - a))^{-1/2} \ge a^{-1/2}$ (as $0 < 1 - a < 1$), we obtain
+\[
+\int_0^1 \frac{r_T(a)}{\sqrt{a (1 - a)}}\, da \ge \int_{2 \varepsilon}^{1/4} \frac{da}{a} = \log\frac{1}{8 \varepsilon} = T - \log 8 = T - 3 \log 2 \ge T - 4,
+\]
+using $\log 2 < 1$. Since $T \ge 8$ and $\sqrt{T} \ge 2 K + 8$, it follows that $(T - 4)/\sqrt{T} = \sqrt{T} - 4/\sqrt{T} \ge \sqrt{T} - 4 \ge 2 K + 4 > K$, whence
+\[
+M \ge \frac{T - 4}{\sqrt{2\pi T}} > \frac{K}{\sqrt{2\pi}} = \max(M, 0) + 1 > M,
+\]
+a contradiction. Thus $\rho \notin \mathrm{BV}(L^2(0, 1), L^2(0, 1))$.
+\end{proof}
+
+\subsection{\texorpdfstring{Complete Dirichlet eigenbasis and fractional Sobolev membership for $s > 1/2$}{Complete Dirichlet eigenbasis and fractional Sobolev membership for s > 1/2}}
+
+Recall the Dirichlet Laplacian eigenfunctions $e_k(x) = \sqrt{2} \sin((k + 1)\pi x)$ ($k \in \mathbb{N}$), which belong to $D_0^2[0, 1]$ with $|e_k(x)| \le \sqrt{2}$ and eigenvalues $\lambda_k = (k + 1)\pi > 0$. The product-to-sum formula $2 \sin(\lambda_j x) \sin(\lambda_k x) = \cos((j - k)\pi x) - \cos((j + k + 2)\pi x)$ immediately yields orthonormality $\langle [e_j], [e_k]\rangle = \delta_{j, k}$ in $\mathcal{X}$. Moreover, $\{[e_k]\}_{k=0}^\infty$ is complete in $\mathcal{X}$, so Parseval's identity $\|u\|^2 = \sum_{k=0}^\infty \langle [e_k], u\rangle^2$ holds for all $u \in \mathcal{X}$: given any $u \in \mathcal{X}$ with $\langle [e_k], u\rangle = 0$ for all $k \in \mathbb{N}$, let $\varphi \in C_c^\infty(0, 1)$ be arbitrary; the function $q(y) = \varphi(\pi^{-1} \arccos y) / \sqrt{1 - y^2}$ (extended by $0$ at $y = \pm 1$, since $\varphi$ vanishes near $0$ and $1$) is continuous on $[-1, 1]$, so by the Weierstrass approximation theorem there exist polynomials $P(y) = \sum_{m=0}^d c_m y^m$ approximating $q$ uniformly on $[-1, 1]$. For every $x \in [0, 1]$, $P(\cos(\pi x)) \sin(\pi x)$ approximates $q(\cos(\pi x)) \sin(\pi x) = \varphi(x)$ uniformly on $[0, 1]$ and expands into a finite linear combination of $\{e_k(x)\}_{k=0}^d$ by repeated application of $2 \cos(\pi x) \sin(m \pi x) = \sin((m + 1)\pi x) + \sin((m - 1)\pi x)$. Hence $\langle u, [\varphi]\rangle = 0$ for all $\varphi \in C_c^\infty(0, 1)$, and density of $C_c^\infty(0, 1)$ in $\mathcal{X}$ gives $u = 0$.
+
+Consequently, for every continuous $l \in D_0^2[0, 1]$ with convergent $H_0^s$-series ($s > 1/2$), writing $c_k = \langle [e_k], [l]\rangle$, Cauchy--Schwarz gives uniform convergence of the Fourier sine series
+\[
+\sum_{k=0}^\infty |c_k e_k(x)| \le \sqrt{2} \sum_{k=0}^\infty \bigl(\lambda_k^{-s}\bigr) \bigl(\lambda_k^s |c_k|\bigr) \le \sqrt{2}\, C_s \|[l]\|_{H_0^s}, \qquad C_s = \biggl(\sum_{k=0}^\infty \bigl((k + 1)\pi\bigr)^{-2 s}\biggr)^{1/2} < \infty,
+\]
+because $2 s > 1$. Since the partial sums $\sum_{k=0}^{N-1} c_k e_k$ converge uniformly on $[0, 1]$ to a continuous function $g$ while also converging in $\mathcal{X}$ to $[l]$ (by completeness), continuity of $l$ and $g$ on $[0, 1]$ forces $l(x) = \sum_{k=0}^\infty c_k e_k(x)$ pointwise for all $x \in [0, 1]$. Extending by linearity to $G(z) = \sum_{i=1}^m F_i(z) [l_i] \in \mathcal{V}$ gives $G_x(z) = \sum_{k=0}^\infty \langle [e_k], G(z)\rangle e_k(x)$ and the uniform Sobolev sup-norm estimate
+\[
+|G_x(z)| \le \sqrt{2}\, C_s \|G(z)\|_{H_0^s} \qquad (x \in [0, 1],\, z \in \mathcal{X}).
+\]
+
+\begin{proof}[{Proof of Theorem 1.8(2) and sufficiency in Theorem 1.8(4) ($s > 1/2$)}]
+Let $s > 1/2$ and $G \in \mathcal{V}$ satisfy $\|G(z)\|_{H_0^s}^2 \le 1$ on $\mathcal{X}$, so that $|G_x(z)| \le \sqrt{2}\, C_s$ for all $(x, z)$. For every $a \in (0, 1)$, since $\pi_a(\mathcal{X}) = 1$,
+\[
+\int_{\mathcal{X}} (D^* G)(z) \rho^a(z)\, d\mu^\beta(z) = \frac{1}{\sqrt{2\pi a (1 - a)}} \int_{\mathcal{X}} G_a(z)\, d\pi_a(z) \le \frac{C_s}{\sqrt{\pi a (1 - a)}} < \infty,
+\]
+proving $\rho^a \in \mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$. Integrating over $a \in (0, 1)$ and noting that $\int_0^1 (a(1 - a))^{-1/2}\, da = \pi$ (or the elementary bound $\int_0^1 (a(1 - a))^{-1/2}\, da \le 2 \sqrt{2} \int_0^{1/2} a^{-1/2}\, da = 4$), we obtain
+\[
+\int_{\mathcal{X}} (D^* G)(z) \rho(z)\, d\mu^\beta(z) \le \frac{C_s}{\sqrt{\pi}} \int_0^1 \frac{da}{\sqrt{a (1 - a)}} = \sqrt{\pi}\, C_s < \infty,
+\]
+uniformly in $G$, proving $\rho \in \mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$.
+\end{proof}
+
+\subsection{\texorpdfstring{Critical divergence at $0 \le s \le 1/2$ for every $\rho^a$}{Critical divergence at 0 <= s <= 1/2 for every rho-a}}
+
+\begin{proof}[{Proof of Theorem 1.8(3) and the forward implication of Theorem 1.8(4)}]
+Fix any $a \in (0, 1)$ and any $s \in [0, 1/2]$. Define the truncated spectral reproducing sums
+\[
+S_N = \sum_{k=0}^{N-1} \lambda_k^{-2 s} e_k(a)^2 = \sum_{k=0}^{N-1} \bigl((k + 1)\pi\bigr)^{-2 s} \cdot 2 \sin^2\bigl((k + 1)\pi a\bigr) \qquad (N \in \mathbb{N}).
+\]
+Note first that $S_N > 0$ for all $N \ge 1$ because $e_0(a) = \sqrt{2} \sin(\pi a) > 0$ (as $0 < \pi a < \pi$). We claim that $\lim_{N \to \infty} S_N = +\infty$. Using $2 \sin^2\theta = 1 - \cos(2\theta)$, write
+\[
+S_N = \pi^{-2 s} \sum_{k=0}^{N-1} (k + 1)^{-2 s} - \pi^{-2 s} \sum_{k=0}^{N-1} (k + 1)^{-2 s} \cos\bigl(2 (k + 1) \pi a\bigr).
+\]
+Because $a \in (0, 1)$, we have $\sin(\pi a) > 0$, and the telescoping Dirichlet cosine identity
+\[
+2 \sin(\pi a) \sum_{j=0}^{m} \cos\bigl(2 (j + 1) \pi a\bigr) = \sin\bigl((2 m + 3) \pi a\bigr) - \sin(\pi a)
+\]
+shows that the partial sums $T_m = \sum_{j=0}^m \cos(2 (j + 1)\pi a)$ are uniformly bounded by $|T_m| \le B_a = (\sin(\pi a))^{-1}$ for all $m \in \mathbb{N}$. Since the weights $w_k = (k + 1)^{-2 s}$ are positive and nonincreasing (as $s \ge 0$), summation by parts gives, for every $N \ge 1$,
+\begin{align*}
+\Biggl|\sum_{k=0}^{N-1} w_k \cos\bigl(2 (k + 1) \pi a\bigr)\Biggr|
+&= \Biggl|w_{N-1} T_{N-1} + \sum_{k=0}^{N-2} (w_k - w_{k+1}) T_k\Biggr| \\
+&\le B_a \Biggl(w_{N-1} + \sum_{k=0}^{N-2} (w_k - w_{k+1})\Biggr) = B_a w_0 = B_a.
+\end{align*}
+On the other hand, since $2 s \le 1$, we have $(k + 1)^{-2 s} \ge (k + 1)^{-1}$ for every $k \in \mathbb{N}$, so the first sum satisfies $\sum_{k=0}^{N-1} (k + 1)^{-2 s} \ge \sum_{k=0}^{N-1} (k + 1)^{-1} \ge \log(N + 1) \to +\infty$ as $N \to \infty$. Thus
+\[
+S_N \ge \pi^{-2 s} \bigl(\log(N + 1) - B_a\bigr) \longrightarrow +\infty \qquad (N \to \infty).
+\]
+
+Given any $M \in \mathbb{R}$, pick $N \ge 1$ such that $\sqrt{S_N / (2\pi a (1 - a))} > M$. Define
+\[
+l_N(x) = \frac{1}{\sqrt{S_N}} \sum_{k=0}^{N-1} \lambda_k^{-2 s} e_k(a) e_k(x) \in D_0^2[0, 1]
+\]
+and the rank-$1$ constant test vector field $G_N(z) = [l_N] \in \mathcal{V}$. By orthonormality of $\{[e_k]\}_{k=0}^\infty$, we have $\langle [e_j], [l_N]\rangle = S_N^{-1/2} \lambda_j^{-2 s} e_j(a)$ for $j < N$ and $0$ for $j \ge N$. Hence the spectral $H_0^s$-series of $G_N(z)$ has finite support and exact value
+\[
+\|G_N(z)\|_{H_0^s}^2 = \frac{1}{S_N} \sum_{j=0}^{N-1} \lambda_j^{2 s} \bigl(\lambda_j^{-2 s} e_j(a)\bigr)^2 = \frac{1}{S_N} \sum_{j=0}^{N-1} \lambda_j^{-2 s} e_j(a)^2 = 1
+\]
+for every $z \in \mathcal{X}$, and when $s = 0$ direct expansion also gives $\|G_N(z)\|^2 = S_N^{-1} \sum_{j=0}^{N-1} e_j(a)^2 = 1$. Meanwhile, $G_{N, a}(z) = l_N(a) = S_N^{-1/2} S_N = \sqrt{S_N}$ for all $z \in \mathcal{X}$, so the divergence formula yields
+\[
+\int_{\mathcal{X}} (D^* G_N)(z) \rho^a(z)\, d\mu^\beta(z) = \sqrt{\frac{S_N}{2\pi a (1 - a)}} > M.
+\]
+Taking $s = 0$ gives $\rho^a \notin \mathrm{BV}(L^2(0, 1), L^2(0, 1))$ (part (3)), and taking arbitrary $0 \le s \le 1/2$ yields $\rho^a \notin \mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$, completing the equivalence $\rho^a \in \mathrm{BV}(L^2(0, 1), H_0^s(0, 1)) \iff s > 1/2$ for all $s \ge 0$ (part (4)) and hence the proof of Theorem 1.8.
+\end{proof}
+
+\section{Formal Verification Summary}
+
+All definitions, auxiliary lemmas, and main results of this paper have been formalized and verified from first principles in Lean~4 with Mathlib in the single $9{,}051$-line module \texttt{Arxiv260611951.lean} (\texttt{namespace Arxiv260611951}). The development contains no \texttt{sorry}, \texttt{decide}, \texttt{native\_decide}, heartbeat overrides, or custom axioms, and every exported theorem relies solely on the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Table~\ref{tab:lean} records the correspondence between the definitions and theorems of Sections~1--6 and the public declarations of \texttt{Arxiv260611951.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected public definitions and all thirteen exported theorems in \texttt{Arxiv260611951.lean} (\texttt{namespace Arxiv260611951}).}\label{tab:lean}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Declaration & Kind & Mathematical role & Line \\
+\midrule
+\leandecl{L2Unit} & \texttt{def} & Hilbert space $\mathcal{X} = L^2((0, 1), \lambda_{(0, 1)})$ & \texttt{\#L26} \\
+\leandecl{bridgeCov} & \texttt{def} & Bridge covariance $K(s, t) = \min(s, t) - s t$ & \texttt{\#L56} \\
+\leandecl{IsBrownianBridgeLaw} & \texttt{def} & Standard Brownian bridge law $\mu^\beta$ on $\mathcal{X}$ & \texttt{\#L73} \\
+\leandecl{IsReflectedBrownianBridgeLaw} & \texttt{def} & Reflected Brownian bridge law $\mu^{|\beta|}$ on $\mathcal{X}$ & \texttt{\#L80} \\
+\leandecl{IsBesselBridgeLaw} & \texttt{def} & Bessel bridge law $\mu^{(d)}$ of dimension $d$ & \texttt{\#L105} \\
+\leandecl{IsCylinderFCb1} & \texttt{def} & Cylinder test algebra $\mathcal{F}C_b^1(\mathcal{X})$ & \texttt{\#L122} \\
+\leandecl{IsCylinderFCbSmooth} & \texttt{def} & Smooth cylinder test algebra $\mathcal{F}C_b^\infty(\mathcal{X})$ & \texttt{\#L128} \\
+\leandecl{IsDirichletDomainC2} & \texttt{def} & Dirichlet domain $D_0^2[0, 1]$ & \texttt{\#L143} \\
+\leandecl{ibpfBoundary} & \texttt{def} & Boundary functional $\Lambda_h^\mu(F)$ & \texttt{\#L149} \\
+\leandecl{HasBVVectorMeasureRep} & \texttt{def} & BV $H'$-valued vector measure representation & \texttt{\#L160} \\
+\leandecl{HasSignedMeasureRep} & \texttt{def} & Finite signed measure representation of $\Lambda_h^\mu$ & \texttt{\#L175} \\
+\leandecl{HasFiniteSemivariation} & \texttt{def} & Finite semivariation of an $H'$-valued $V$ & \texttt{\#L183} \\
+\leandecl{HasHolderBoundL2} & \texttt{def} & Fractional H\"older bound in $C_b^\alpha(\mathcal{X})$ & \texttt{\#L190} \\
+\leandecl{c0SupBall} & \texttt{def} & Uniform-norm ball $U_\infty(f, r) \subseteq \mathcal{X}$ & \texttt{\#L201} \\
+\leandecl{c0InteriorZeroSet} & \texttt{def} & Interior-zero set $\mathcal{Z}_0 \subseteq \mathcal{X}$ & \texttt{\#L207} \\
+\leandecl{multipointProbe} & \texttt{def} & Multipoint smooth cylinder probe $\Phi_{S, \eta, \delta}$ & \texttt{\#L227} \\
+\leandecl{rhoPoint} & \texttt{def} & Point density $\rho^a(z) = \mathbf{1}_{[0, \infty)}(\bar{z}(a))$ & \texttt{\#L232} \\
+\leandecl{rhoOccupation} & \texttt{def} & Occupation density $\rho(z)$ on $\mathcal{X}$ & \texttt{\#L238} \\
+\leandecl{TestVectorField} & \texttt{structure} & Test vector fields $G \in \mathcal{V}$ & \texttt{\#L252} \\
+\leandecl{InBVL2L2} & \texttt{def} & Membership in $\mathrm{BV}(L^2(0, 1), L^2(0, 1))$ & \texttt{\#L294} \\
+\leandecl{InBVSobolev} & \texttt{def} & Membership in $\mathrm{BV}(L^2(0, 1), H_0^s(0, 1))$ & \texttt{\#L301} \\
+\leandecl{H01Dirichlet} & \texttt{abbrev} & Dirichlet space $H_0^1(0, 1)$ & \texttt{\#L315} \\
+\midrule
+\leandecl{brownianBridgeLaw\_exists\_unique} & \texttt{theorem} & Prop.~1.1: unique existence of $\mu^\beta$ & \texttt{\#L1744} \\
+\leandecl{reflectedBrownianBridgeLaw\_exists\_unique} & \texttt{theorem} & Prop.~1.1: unique existence of $\mu^{|\beta|}$ & \texttt{\#L1752} \\
+\leandecl{besselBridgeLaw\_exists\_unique} & \texttt{theorem} & Prop.~1.1: unique $\mu^{(d)}$ and $\mu^{(1)} = \mu^{|\beta|}$ & \texttt{\#L1762} \\
+\leandecl{exact\_multipoint\_ibpf\_limit} & \texttt{theorem} & Thm.~1.2: exact multipoint IbPF limit & \texttt{\#L2899} \\
+\leandecl{ibpfBoundary\_two\_sided\_unbounded} & \texttt{theorem} & Thm.~1.3(1): two-sided unboundedness & \texttt{\#L3122} \\
+\leandecl{hasSignedMeasureRep\_iff\_eqOn\_zero} & \texttt{theorem} & Thm.~1.3(2): signed-measure dichotomy & \texttt{\#L3155} \\
+\leandecl{no\_vectorMeasure\_representation\_general} & \texttt{theorem} & Thm.~1.3(3): no BV or BDS $H'$-measure & \texttt{\#L3258} \\
+\leandecl{arxiv\_2606\_11951\_refutation} & \texttt{theorem} & Thm.~1.3(4): main negative solution & \texttt{\#L3311} \\
+\leandecl{brownianBridge\_hasBVVectorMeasureRep} & \texttt{theorem} & Thm.~1.3(4): $\Lambda_h^{\mu^\beta} = 0$ and BV contrast & \texttt{\#L4014} \\
+\leandecl{ibpfBoundary\_order\_one\_localization\_and\_holder\_blowup} & \texttt{theorem} & Thm.~1.4: order $1$, $C_b^\alpha$ blow-up & \texttt{\#L6270} \\
+\leandecl{besselBridge\_dim2\_no\_vectorMeasure} & \texttt{theorem} & Thm.~1.5: critical $d = 2$ obstruction & \texttt{\#L7180} \\
+\leandecl{grothaus\_renner\_vectorMeasures\_unique\_and\_full\_support} & \texttt{theorem} & Thm.~1.7: $\|\sigma^{(a)}\|$, $\|\nu\|$ supports & \texttt{\#L8153} \\
+\leandecl{rho\_not\_in\_BV\_L2\_L2\_and\_sobolev\_threshold} & \texttt{theorem} & Thm.~1.8: $\mathrm{BV}$ threshold $s = 1/2$ & \texttt{\#L9037} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{DU77}
+J.~Diestel and J.~J.~Uhl, Jr., \emph{Vector Measures}, Mathematical Surveys, no.~15, American Mathematical Society, Providence, R.I., 1977, \url{https://doi.org/10.1090/surv/015}.
+
+\bibitem{EAZ20}
+H.~Elad Altman and L.~Zambotti, \emph{Bessel SPDEs and renormalised local times}, Probab.\ Theory Related Fields \textbf{176} (2020), no.~3--4, 757--807, \url{https://doi.org/10.1007/s00440-019-00926-0}.
+
+\bibitem{GR26}
+M.~Grothaus and N.~Renner, \emph{On Skorokhod Problems for Reflected and Singular Stochastic Heat Equations}, preprint (June~10, 2026), arXiv:2606.11951v1, \url{https://arxiv.org/abs/2606.11951}.
+
+\bibitem{GV18}
+M.~Grothaus and R.~Vosshall, \emph{Integration by parts on the law of the modulus of the Brownian bridge}, Stoch.\ Partial Differ.\ Equ.\ Anal.\ Comput.\ \textbf{6} (2018), no.~3, 335--363, \url{https://doi.org/10.1007/s40072-018-0110-4}.
+
+\bibitem{NP92}
+D.~Nualart and E.~Pardoux, \emph{White noise driven quasilinear SPDEs with reflection}, Probab.\ Theory Related Fields \textbf{93} (1992), no.~1, 77--89, \url{https://doi.org/10.1007/BF01195389}.
+
+\bibitem{RZZ12}
+M.~R\"ockner, R.-C.~Zhu, and X.-C.~Zhu, \emph{The stochastic reflection problem on an infinite dimensional convex set and BV functions in a Gelfand triple}, Ann.\ Probab.\ \textbf{40} (2012), no.~4, 1759--1794, \url{https://doi.org/10.1214/11-AOP661}.
+
+\bibitem{Zam02}
+L.~Zambotti, \emph{Integration by parts formulae on convex sets of paths and applications to SPDEs with reflection}, Probab.\ Theory Related Fields \textbf{123} (2002), no.~4, 579--600, \url{https://doi.org/10.1007/s004400200203}.
+
+\bibitem{Zam03}
+L.~Zambotti, \emph{Integration by parts on $\delta$-Bessel bridges, $\delta > 3$, and related SPDEs}, Ann.\ Probab.\ \textbf{31} (2003), no.~1, 323--348, \url{https://doi.org/10.1214/aop/1046294313}.
+
+\bibitem{Zam05}
+L.~Zambotti, \emph{Integration by parts on the law of the reflecting Brownian motion}, J.\ Funct.\ Anal.\ \textbf{223} (2005), no.~1, 147--178, \url{https://doi.org/10.1016/j.jfa.2004.08.001}.
+
+\end{thebibliography}
+
+\end{document}

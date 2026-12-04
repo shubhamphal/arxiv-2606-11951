@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "enable_nanoda": true,
+  "theorem_names": [
+    "Arxiv260611951.brownianBridgeLaw_exists_unique",
+    "Arxiv260611951.reflectedBrownianBridgeLaw_exists_unique",
+    "Arxiv260611951.besselBridgeLaw_exists_unique",
+    "Arxiv260611951.exact_multipoint_ibpf_limit",
+    "Arxiv260611951.ibpfBoundary_two_sided_unbounded",
+    "Arxiv260611951.hasSignedMeasureRep_iff_eqOn_zero",
+    "Arxiv260611951.no_vectorMeasure_representation_general",
+    "Arxiv260611951.arxiv_2606_11951_refutation",
+    "Arxiv260611951.brownianBridge_hasBVVectorMeasureRep",
+    "Arxiv260611951.ibpfBoundary_order_one_localization_and_holder_blowup",
+    "Arxiv260611951.besselBridge_dim2_no_vectorMeasure",
+    "Arxiv260611951.grothaus_renner_vectorMeasures_unique_and_full_support",
+    "Arxiv260611951.rho_not_in_BV_L2_L2_and_sobolev_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
