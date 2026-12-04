@@ -452,7 +452,13 @@ private abbrev gs:=IsDirichletDomainC2
 private alias gu:=mul_le_of_le_one_left
 private alias gv:=le_max_left
 private alias gw:=tendsto_integral_of_dominated_convergence
-private alias gx:=Measure.isProbabilityMeasure_map
+private lemma gx {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α}
+    [IsProbabilityMeasure μ] {f : α → β} (hf : AEMeasurable f μ) :
+    IsProbabilityMeasure (μ.map f) :=
+  (Measure.isProbabilityMeasure_map_iff hf).mpr inferInstance
+private lemma mAbs {α : Type*} [MeasurableSpace α] {f : α → ℝ} (hf : Measurable f) :
+    Measurable (fun x => |f x|) :=
+  continuous_abs.measurable.comp hf
 private alias gz:=integral_map
 private alias gA:=tendsto_const_nhds
 private alias gB:=le_max_right
@@ -501,7 +507,7 @@ private alias ia:=min_le_right
 private alias ib:=intervalIntegral.integral_mul_deriv_eq_deriv_mul
 private alias ie:=tendsto_nhds_unique
 private alias ig:=continuous_fst
-private alias ii:=Finset.prod_le_one
+private alias ii:=Finset.prod_le_one₀
 private alias ij:=min_eq_left
 private noncomputable abbrev ik:=ibpfBoundary
 private abbrev il (d : ℕ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -1409,7 +1415,7 @@ private lemma dp : fd aE:=by
   ext e; simp[aE]
  rw[b];refine MeasurableSet.iUnion fun N=>MeasurableSet.iInter fun n =>
   MeasurableSet.iInter fun _=>MeasurableSet.iInter fun k=>MeasurableSet.iInter fun _ => ?_
- exact iM ((g4 _).abs) fM
+ exact iM (mAbs (g4 _)) fM
 private lemma cY (n : ℕ) : ad (⋃ k∈e8 (2^n), {b:af | 2*√(((n:eC)+1)*log 2) <
    |b (al n k)|})<=((2:ENNReal)⁻¹)^n:=by
  let u:eC:=2*√(((n:eC)+1)*log 2)
@@ -1422,7 +1428,7 @@ private lemma cY (n : ℕ) : ad (⋃ k∈e8 (2^n), {b:af | 2*√(((n:eC)+1)*log 
         (fy 1) {x:eC | u < |x|} from
         (l6 (μ:=fun _:ℕ=>fy 1)
          (al n k)).measure_preimage (s:={x:eC | u < |x|})
-         (lN fM fP.abs).nullMeasurableSet]
+         (lN fM (mAbs fP)).nullMeasurableSet]
        refine (ey u (by positivity)).trans (iz ?_)
        rw[show -(u^2/2) = -(((2*n+2:ℕ):eC)*log 2) by
         dsimp only[u]; rw[la,hH (by positivity)]; push_cast; ring,
@@ -1510,7 +1516,8 @@ private lemma dv (N : ℕ) (a : ℕ -> eC) : ad.map (fun b:af=>∑ idx∈e8 N,a 
   have e:(∑ idx∈e8 m,fun b:af=>a idx*b idx) = fun b:af=>∑ idx∈e8 m,a idx*b idx:=by
    ext b; simp[Finset.sum_apply]
   rw[e] at n;have w:IndepFun (fun b:af=>∑ idx∈e8 m,a idx*b idx) (fun b:af=>a m*b m) ad:=n
-  have J:=gaussianReal_add_gaussianReal_of_indepFun w ih (v m)
+  have J:=gaussianReal_add_gaussianReal_of_indepFun w
+   ⟨(Finset.measurable_sum _ fun i _=>p i).aemeasurable,ih⟩ ⟨(p m).aemeasurable,v m⟩
   have E:((fun b:af=>∑ idx∈e8 m,a idx*b idx) + (fun b:af=>a m*b m)) =
    fun b=>(∑ idx∈e8 m,a idx*b idx)+a m*b m:=rfl
   rw[<-E,J,lF];congr 1;rw[Real.toNNReal_add (ku fun _ _=>iQ _) (iQ _)]
@@ -1632,7 +1639,8 @@ private lemma aK (d : ℕ) : il d (ba d) (aS d):=by
   | @insert r₀ s hr₀ ih =>
    simp_rw[lE hr₀];have o:=e.indepFun_finsetSum_of_notMem p hr₀
    have n:(∑ r∈s,Y r)=fun ω=>∑ r∈s,Y r ω:=by ext ω; simp[Finset.sum_apply]
-   rw[n] at o;have E:=gaussianReal_add_gaussianReal_of_indepFun o.symm (q r₀) ih
+   rw[n] at o;have E:=gaussianReal_add_gaussianReal_of_indepFun o.symm
+    ⟨(p r₀).aemeasurable,q r₀⟩ ⟨(Finset.measurable_sum _ fun r _=>p r).aemeasurable,ih⟩
    have v:(Y r₀+fun ω=>∑ r∈s,Y r ω) = fun ω=>Y r₀ ω+∑ r∈s,Y r ω:=rfl
    rw[<-v,E,lF];congr 1;rw[<-Real.toNNReal_add (J r₀) (ku fun r _=>J r)]
  exact w Finset.univ
@@ -2223,7 +2231,8 @@ private lemma bE {o : Type*} [MeasurableSpace o] {P : fI o} {n : o -> eC -> eC} 
 private lemma aU {μ : fI gf} (v : jD μ) : fF μ/\fb (fun z:gf=>‖z‖^2) μ /\
   fb (fun z:gf=>‖z‖) μ/\∫ z:gf,‖z‖^2 ∂μ=1/6:=by
  obtain⟨Ω,q,P,n,b,rfl⟩:=v;let _:MeasurableSpace Ω:=q;have:fF P:=b.1
- have p:fe (fun e=>fW (fun x=>|n e x|)) := ah (fun e=>(b.2.1 e).1.abs) fun t ht=>(b.2.2.1 t ht).abs
+ have p:fe (fun e=>fW (fun x=>|n e x|)) :=
+  ah (fun e=>(b.2.1 e).1.abs) fun t ht=>mAbs (b.2.2.1 t ht)
  have o:fF (P.map (fun e=>fW (fun x=>|n e x|))) := gx p.aemeasurable;have w:fb (fun z:gf=>‖z‖^2)
   (P.map (fun e=>fW (fun x=>|n e x|))):=by
   unfold fb; rw[hD (by fun_prop) p.aemeasurable];refine (a7 b).1.congr (eM fun e => ?_)
@@ -2495,7 +2504,7 @@ private lemma bX {Ω : Type*} [MeasurableSpace Ω] {P : fI Ω}
    refine iE _ fun j _ =>
     fL.measurable.comp ?_
    have h7:fe (fun w=>ac J a w (t j)) := (N.2.2.1 (t j) (ht j)).sub (fM.mul (N.2.2.1 a (fY ha)))
-   exact (((h7.comp je).add (fM.mul i8)).abs).div_const η
+   exact (mAbs ((h7.comp je).add (fM.mul i8))).div_const η
   exact StronglyMeasurable.measurable (StronglyMeasurable.integral_prod_left v8.stronglyMeasurable)
  have q:∀ η y:eC,0<=o η y/\o η y<=1:=fun η y=>by
   refine⟨iq fun w=>g7 fun _ _ =>
@@ -2510,7 +2519,7 @@ private lemma bX {Ω : Type*} [MeasurableSpace Ω] {P : fI Ω}
           have h7:fe (fun w=>ac J a w (t j)) :=
            (N.2.2.1 (t j) (ht j)).sub
             (fM.mul (N.2.2.1 a (fY ha)))
-          exact ((h7.add fM).abs).div_const η
+          exact (mAbs (h7.add fM)).div_const η
         · rw[fZ,f6 (g7 fun _ _ =>
            f1 _)]
           exact ii (fun _ _=>f1 _)
@@ -2573,7 +2582,7 @@ private lemma bX {Ω : Type*} [MeasurableSpace Ω] {P : fI Ω}
     refine (iE _ fun j _ =>
      fL.measurable.comp ?_).aestronglyMeasurable
     have h7:fe (fun w=>ac J a w (t j)) := (N.2.2.1 (t j) (ht j)).sub (fM.mul (N.2.2.1 a (fY ha)))
-    exact ((h7.add fM).abs).div_const η
+    exact (mAbs (h7.add fM)).div_const η
   · filter_upwards with η
     refine eM fun w => ?_
     rw[fZ,f6 (g7 fun _ _ =>
@@ -2916,7 +2925,7 @@ theorem exact_multipoint_ibpf_limit {μ : Measure L2Unit} (hμ : IsReflectedBrow
  refine⟨fun η δ=>⟨aF S η δ,aY S η δ⟩, ?_⟩
  obtain⟨Ω,v0,P,β,n,rfl⟩:=hμ;let _:MeasurableSpace Ω:=v0;have:fF P:=n.1
  let Z:Ω->L2Unit:=fun e=>fW (fun x=>|β e x|)
- have X:fe Z:=ah (fun e=>(n.2.1 e).1.abs) fun t ht=>(n.2.2.1 t ht).abs
+ have X:fe Z:=ah (fun e=>(n.2.1 e).1.abs) fun t ht=>mAbs (n.2.2.1 t ht)
  have o:fk (e0 h):=hh.1.continuous_iteratedDeriv 2 kj;have Y:fj (e0 h) := aa o.continuousOn
  have q:ik (P.map Z) h (fun _=>1) = ∫ x,e0 h x*√(2*x*(1-x)/π)∂e5:=by
   unfold ik ibpfBoundary;have W:∀z:gf,eZ (fun _:gf=>(1:eC)) z (fW h)=0 :=
@@ -2933,7 +2942,7 @@ theorem exact_multipoint_ibpf_limit {μ : Measure L2Unit} (hμ : IsReflectedBrow
     e0 h p.2 * |if p.2∈eF then β p.1 p.2 else 0| else 0:=by
     ext p; dsimp only[K]; by_cases hp:p.2∈Ioo (0:ℝ) 1<;>simp[hp]
    rw[v5];exact Measurable.ite (measurableSet_Ioo.preimage i8)
-    ((o.measurable.comp i8).mul v3.abs) fM
+    ((o.measurable.comp i8).mul (mAbs v3)) fM
   have u0:fb K (P.prod e5):=by
    refine⟨u9.aestronglyMeasurable,?_⟩
    rw[hasFiniteIntegral_iff_norm,lintegral_prod_symm _ u9.norm.ennreal_ofReal.aemeasurable]
@@ -2996,7 +3005,7 @@ theorem exact_multipoint_ibpf_limit {μ : Measure L2Unit} (hμ : IsReflectedBrow
       ((bE n).const_mul _) ?_
      · filter_upwards with η
        have h6:fe (fun e=>∏ a∈S,e4 (|β e a| / η)) := iE _ fun a w =>
-         fL.measurable.comp (((n.2.2.1 a (fY (hS w))).abs).div_const η)
+         fL.measurable.comp ((mAbs (n.2.2.1 a (fY (hS w)))).div_const η)
        have v1:fe (fun e=>eY (fW (e0 h)) (Z e)) := ((fN.inner fO).measurable.comp X)
        exact (h6.mul v1).aestronglyMeasurable
      · filter_upwards with η
@@ -3323,7 +3332,7 @@ private lemma aO (a : eC) : ff (ae a) (eE):=by unfold ae gg bridgeCov; fun_prop
 private noncomputable def bh (z : gf) : L2Unit := ofLp |toLp z|
 private lemma dH (z₁ z₂ : gf) : ‖bh z₁-bh z₂‖<=‖z₁-z₂‖:=by
  change ‖|toLp z₁| - |toLp z₂|‖<=‖toLp z₁-toLp z₂‖;rw[nX,nX]
- refine mR (Lp.eLpNorm_ne_top _) (eLpNorm_mono_ae ?_)
+ refine mR (Lp.eLpNorm_ne_top _) (eLpNorm_mono_ae (Lp.aestronglyMeasurable _) ?_)
  filter_upwards[nF |toLp z₁| |toLp z₂|,Lp.coeFn_abs (toLp z₁),
   Lp.coeFn_abs (toLp z₂),nF (toLp z₁) (toLp z₂)] with x h1 h2 h3 h4
  simp only[h1,Pi.sub_apply,h2,h3,h4,fZ];exact abs_abs_sub_abs_le_abs_sub _ _
@@ -4604,7 +4613,7 @@ private lemma bR {f : eC -> eC} (hf : ff f (eE))
          mT]
   have v4:fd Etail:=MeasurableSet.iInter fun _=>MeasurableSet.iInter fun _ =>
    MeasurableSet.iInter fun _=>MeasurableSet.iInter fun _ =>
-    iM (g4 _).abs fM
+    iM (mAbs (g4 _)) fM
   by_contra h0
   have hz:ad Etail=0:=mo (kD h0);have h1:=prob_add_prob_compl (μ:=ad) v4
   rw[hz,lU] at h1; rw[h1] at v; norm_num at v
@@ -4898,7 +4907,7 @@ private lemma cM {μ : fI gf} (z2 : jD μ) {h : eC -> eC} (hh : gs h)
   reflectedBrownianBridgeLaw_exists_unique.unique z2 ⟨af,inferInstance,ad,ab,ak,rfl⟩
  rw[v8];let Ω:=af; let P:fI Ω:=ad; let β:Ω->eC->eC:=ab;have w:gX P β:=ak;have:fF P:=w.1
  let Z:Ω->L2Unit:=fun e=>fW (fun x=>|β e x|)
- have v5:fe Z:=ah (fun e=>(w.2.1 e).1.abs) fun t ht=>(w.2.2.1 t ht).abs
+ have v5:fe Z:=ah (fun e=>(w.2.1 e).1.abs) fun t ht=>mAbs (w.2.2.1 t ht)
  obtain⟨p,o,v6,q2⟩:=ei hr;obtain⟨Cχ,v0⟩:=p.2.2.2;let Y:eC:=max Cχ 0;let p₀:eC:=(ad {e:af |
   ∀t∈eE,|ab e t-0| < r/4}).toReal
  have u2:0<p₀:=oh (bR gd rfl rfl (by positivity:0<r/4)).ne' (jo _ _);have p2:∀a∈eF,p₀ <=
@@ -4918,7 +4927,7 @@ private lemma cM {μ : fI gf} (z2 : jD μ) {h : eC -> eC} (hh : gs h)
      _ = r/2:=by ring
   have u4:fe (fun e=>fW (fun x=>|ac ab a e x|)) := ah (fun e=>((aj e).continuousOn.sub
      ((aO _:ff (ae a) (eE)).mul gd)).abs)
-    fun t _=>((ag t).sub (fM.mul (ag a))).abs
+    fun t _=>mAbs ((ag t).sub (fM.mul (ag a)))
   have x3:fb (fun e =>
    ap r (fW (fun x=>|ac ab a e x|))) ad :=
    (f7 (1:eC)).mono' (p.1.continuous.measurable.comp u4).aestronglyMeasurable
@@ -4948,10 +4957,11 @@ private lemma cM {μ : fI gf} (z2 : jD μ) {h : eC -> eC} (hh : gs h)
   have p9:fe Wp := w4 ▸ ((p.1.continuous.comp bb).measurable.comp u4);obtain⟨v1,_,h8⟩:=ax
   have q6:fk (eX) := (gl (n:=2)).continuous_deriv (by norm_num)
   have q5:∀ η:eC,fe (fun e:Ω=>eX (|β e a| / η)) :=
-   fun η=>q6.measurable.comp ((w.2.2.1 a (fY T)).abs.div_const η)
+   fun η=>q6.measurable.comp ((mAbs (w.2.2.1 a (fY T))).div_const η)
   have p8:∀ η:eC,fe (fun e:Ω =>
    ∏ b∈S.erase a,e4 (|β e b| / η)) :=
-   fun η=>iE _ fun b hb=>fL.measurable.comp ((w.2.2.1 b (fY (hS (iY hb)))).abs.div_const η)
+   fun η=>iE _ fun b hb=>
+    fL.measurable.comp ((mAbs (w.2.2.1 b (fY (hS (iY hb))))).div_const η)
   have u3:Tendsto (fun η:eC=>η⁻¹*∫ e,eX (|β e a| / η)∂P) (eO) (fE ca):=by
    simpa[ca,Real.sqrt_div zero_le_two] using bX w {a} (by simpa using T) (Finset.mem_singleton_self
     a)
@@ -5012,7 +5022,7 @@ private lemma cM {μ : fI gf} (z2 : jD μ) {h : eC -> eC} (hh : gs h)
    (η⁻¹*∫ e,eX (|β e a| / η)∂P)*∫ e,Wp e∂P:=fun η=>by
    have x4:=cC w T;let g1:eC->eC:=fun y=>eX (|y| / η)
    let g2:gf->eC:=fun z=>ap r (bh z)
-   have q9:fe g1:=q6.measurable.comp (fP.abs.div_const η)
+   have q9:fe g1:=q6.measurable.comp ((mAbs fP).div_const η)
    have q8:fe g2:=(p.1.continuous.comp bb).measurable;have c1:∫ e,Wp e*eX (|β e a| / η)∂P =
     ∫ e,g1 (β e a)*g2 (fW (ac β a e))∂P :=
     gb (eM fun e=>by dsimp only[g1,g2,Wp];rw[aQ (f:=ac β a e) (aa ((w.2.1 e).1.sub (X.mul gd))),iy])
@@ -5292,7 +5302,7 @@ private lemma co {p : ℕ} (hp : 1 ≤ p) {K : eC}
    ((by
     have:f8 b δ=fun x=>(δ*g0)⁻¹*j2 ((x-b)/δ):=by ext x; simp[mollifier,Q]
     rw[this]; exact fN.mul (bm.continuous.comp (by fun_prop))
-    : fk (f8 b δ)).measurable.comp i8).mul u0.abs
+    : fk (f8 b δ)).measurable.comp i8).mul (mAbs u0)
   have p1:I=fun e=>∫ x,f8 b δ x *
    |if x∈eF then R e x else 0|∂e5:=by
    ext e; refine gb ?_
@@ -5552,7 +5562,7 @@ private lemma dP {μ : fI gf} (h7 : jD μ) {h : eC -> eC} (_hh : gs h)
  ((δ₀/2)*q_lb/2)*(N:eC) <=
   |ik μ h (gD ((e8 N).image pt) η δ)|:=by
  let S:Finset eC:=(e8 N).image pt;let Z:af->L2Unit:=fun ω=>fW fun t=>|ab ω t|
- have W:=ak;have p:fe Z:=ah (fun ω=>(aj ω).continuousOn.abs) (fun t _=>(ag t).abs)
+ have W:=ak;have p:fe Z:=ah (fun ω=>(aj ω).continuousOn.abs) (fun t _=>mAbs (ag t))
  have J:μ=ad.map Z := (reflectedBrownianBridgeLaw_exists_unique.choose_spec.2 μ h7).trans
    (reflectedBrownianBridgeLaw_exists_unique.choose_spec.2 _ ⟨af,inferInstance,ad,ab,W,rfl⟩).symm
  have K:fk (eX) := (gl (n:=2)).continuous_deriv (by norm_num);obtain⟨U,_,Q⟩:=ax;have X:=ao
@@ -5682,7 +5692,7 @@ private lemma dC {a b δ : eC} (J : a ∈ eF) (p : 0 < δ) : fe (fun e:af=>∫ x
   have:f8 b δ=fun x=>(δ*g0)⁻¹*j2 ((x-b)/δ):=by ext x; simp[mollifier,p]
   rw[this]; exact fN.mul (bm.continuous.comp (by fun_prop))
  have N:=(StronglyMeasurable.integral_prod_right' (ν:=e5)
-  ((E.measurable.comp i8).mul h2.abs).stronglyMeasurable).measurable
+  ((E.measurable.comp i8).mul (mAbs h2)).stronglyMeasurable).measurable
  have w:(fun e=>∫ x,f8 b δ x *
   |ac ab a e x-ac ab a e b|∂e5) =
   fun e=>∫ x,f8 b δ x * |if x∈eF then o e x else 0|∂e5 :=
@@ -5924,7 +5934,7 @@ private lemma es {N k p : ℕ} {c d m_end u₀ r₀ m₀ η δ C₁ Kp : eC}
  let Bad:Set af:=Bk ∪ (⋃ j∈(e8 N).erase k,q5 j)∪(⋃ j∈(e8 N).erase k,p6 j)
  have Z:∀j,fe (w j):=fun _=>dC Y v4
  have J:fd Bad := ((lN fM (Z k)).union (Finset.measurableSet_biUnion _ fun j _=>lN
-    (((ag (pt j)).sub (fM.mul q4)).abs)
+    (mAbs ((ag (pt j)).sub (fM.mul q4)))
     fM)).union
    (Finset.measurableSet_biUnion _ fun j _=>lN fM (Z j))
  have h6:∀o∈Badᶜ,m₀<=Φ (y,fW (ac ab (pt k) o)):=by
@@ -6170,7 +6180,7 @@ private lemma c0 {μ : fI gf} (q3 : jD μ) {h : eC -> eC} (hh : gs h)
  have w7:μ=ad.map (fun ω=>fW (fun x=>|ab ω x|)) :=
   reflectedBrownianBridgeLaw_exists_unique.unique q3 ⟨af,inferInstance,ad,ab,ak,rfl⟩
  have y1:=ak;let Z:af->L2Unit:=fun ω=>fW (fun x=>|ab ω x|)
- have y3:fe Z:=ah (fun ω=>(aj ω).continuousOn.abs) fun t _=>(ag t).abs
+ have y3:fe Z:=ah (fun ω=>(aj ω).continuousOn.abs) fun t _=>mAbs (ag t)
  obtain⟨c,d,J,hc,p2,hd,h6,p9⟩ := bn hh.1.continuous.continuousOn hh.2.1 hh.2.2 w3;have h8:fk (eX) :=
   (gl (n:=2)).continuous_deriv (by norm_num)
  have u3:∃u₀∈eF,0<eX u₀:=by
@@ -6745,7 +6755,7 @@ private lemma et {c d m_end c₀ L_N η a : eC} {N k m : ℕ}
  ∀b e:eC,(1/2:eC)<=∫ w,(∫ v₁,E b e w v₁ ∂νp) ∂νp:=by
  intro o r2 νp E b e;let J:=(e8 N).erase k;have h8:∀i,o i∈eE:=fun i =>
   fY (X (eJ i).1 (eV (iY (eJ i).2)))
- have v7:fe (fun ω i=>ac ab a ω (o i)) := measurable_pi_lambda _ fun i =>
+ have v7:fe (fun ω i=>ac ab a ω (o i)) := measurable_pi_iff.mpr fun i =>
    (ag (o i)).sub (fM.mul (ag a))
  have:fF νp:=gx v7.aemeasurable;have u1:∀w v₁:Fin m->eC,
   1-(∑ i:Fin m,({p:eC × eC | |p.1+ae a (o i)*b|<=η /\

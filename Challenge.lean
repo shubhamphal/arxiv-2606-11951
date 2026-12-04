@@ -10,6 +10,7 @@ public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 open MeasureTheory ProbabilityTheory Filter Topology Set
 open scoped ENNReal NNReal Real
